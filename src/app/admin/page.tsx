@@ -52,7 +52,7 @@ async function AdminBody() {
         </div>
       </div>
 
-      <div className="mt-8 overflow-x-auto rounded-xl border border-border bg-card">
+      <div className="mt-8 overflow-x-auto border border-border">
         <table className="w-full min-w-[640px] text-left text-sm">
           <caption className="sr-only">Page views, CTA clicks, and reservations</caption>
           <thead className="border-b border-border text-muted-foreground">
@@ -85,7 +85,7 @@ async function AdminBody() {
       {leads.length === 0 ? (
         <p className="mt-4 text-sm text-muted-foreground">No reservations yet. They will show up here and in the CSV.</p>
       ) : (
-        <div className="mt-4 overflow-x-auto rounded-xl border border-border bg-card">
+        <div className="mt-4 overflow-x-auto border border-border">
           <table className="w-full min-w-[880px] text-left text-sm">
             <thead className="border-b border-border text-muted-foreground">
               <tr>

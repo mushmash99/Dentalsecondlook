@@ -18,8 +18,8 @@ export function NavLinks() {
             href={offer.path}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "text-sm font-semibold underline-offset-8",
-              active ? "text-foreground underline decoration-primary decoration-2" : "text-muted-foreground hover:text-foreground",
+              "text-[0.82rem] font-medium tracking-[-0.01em]",
+              active ? "text-foreground underline decoration-primary decoration-1 underline-offset-[6px]" : "text-muted-foreground hover:text-foreground",
             )}
           >
             {offer.navLabel}

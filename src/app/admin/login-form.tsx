@@ -37,7 +37,7 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="max-w-md rounded-xl border border-border bg-card p-7">
+    <form onSubmit={onSubmit} className="max-w-md border-t border-border pt-8">
       <h1 className="text-3xl">Reservations</h1>
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
         Sign in to see who reserved a spot, and how the two offers compare.

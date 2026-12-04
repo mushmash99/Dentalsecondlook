@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
-import { Fraunces, Source_Sans_3 } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { brand } from "@/config/site";
 import "./globals.css";
 
-const sourceSans = Source_Sans_3({
-  subsets: ["latin"],
-  variable: "--font-source-sans",
+const display = localFont({
+  src: "../fonts/bricolage-grotesque-latin.woff2",
+  variable: "--font-display",
   display: "swap",
+  weight: "200 800",
+  fallback: ["sans-serif"],
 });
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
+const body = localFont({
+  src: "../fonts/hanken-grotesk-latin.woff2",
+  variable: "--font-body",
   display: "swap",
+  weight: "100 900",
+  fallback: ["sans-serif"],
 });
 
 export const metadata: Metadata = {
@@ -27,7 +31,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sourceSans.variable} ${fraunces.variable} h-full antialiased`}>
+    <html lang="en" className={`${body.variable} ${display.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <a
           href="#content"

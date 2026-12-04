@@ -104,8 +104,8 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
 
       <section className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-14 md:grid-cols-12 md:py-20">
         <div className="md:col-span-7">
-          <p className="text-sm font-semibold tracking-[0.16em] text-primary uppercase">{offer.name}</p>
-          <h1 className="mt-4 text-4xl leading-[1.12] text-balance md:text-6xl">
+          <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-primary uppercase">{offer.name}</p>
+          <h1 className="mt-5 text-[clamp(2.6rem,5vw,4.35rem)] leading-[0.94] font-medium tracking-[-0.046em] text-balance">
             {implant ? "Before you commit to an implant plan." : "Before you agree to the treatment plan."}
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed">
@@ -131,10 +131,10 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
           </div>
         </div>
 
-        <aside className="md:col-span-5 md:sticky md:top-24">
-          <div className="rounded-xl border border-border bg-card p-7 shadow-[0_1px_0_rgba(28,40,38,0.04)]">
-            <p className="text-sm font-semibold tracking-wide text-primary">Dentist-reviewed report</p>
-            <p className="mt-3 font-heading text-5xl tabular-nums">{price}</p>
+        <aside className="border-t border-border pt-8 md:col-span-5 md:sticky md:top-24 md:border-t-0 md:border-l md:pt-0 md:pl-12">
+          <div>
+            <p className="text-[0.72rem] font-semibold tracking-[0.16em] text-primary uppercase">Dentist-reviewed report</p>
+            <p className="mt-4 font-heading text-6xl font-medium tracking-[-0.05em] tabular-nums">{price}</p>
             <p className="mt-2 text-sm text-muted-foreground">{priceNote}</p>
             <p className="mt-4 leading-relaxed">
               A small fee next to the size of the decision. Usually returned {turnaround} after the plan and payment
@@ -152,26 +152,26 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
 
       <section className="border-t border-border">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <p className="text-sm font-semibold tracking-[0.16em] text-primary uppercase">How it works</p>
-          <h2 className="mt-3 max-w-2xl text-3xl md:text-4xl">Send the plan. Pay. Read the report.</h2>
-          <ol className="mt-10 grid gap-8 md:grid-cols-3">
-            <li>
-              <p className="font-heading text-3xl text-primary">01</p>
-              <h3 className="mt-2 text-2xl">Upload the plan</h3>
+          <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-primary uppercase">How it works</p>
+          <h2 className="mt-4 max-w-2xl text-3xl font-medium tracking-[-0.04em] md:text-4xl">Send the plan. Pay. Read the report.</h2>
+          <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-12">
+            <li className="border-t border-border pt-5">
+              <p className="font-heading text-sm font-medium tracking-[0.14em] text-primary">01</p>
+              <h3 className="mt-3 text-2xl font-medium tracking-[-0.035em]">Upload the plan</h3>
               <p className="mt-3 text-muted-foreground">
                 Send the treatment plan and the quote you were given. No appointment, and no live call.
               </p>
             </li>
-            <li>
-              <p className="font-heading text-3xl text-primary">02</p>
-              <h3 className="mt-2 text-2xl">Pay {price}</h3>
+            <li className="border-t border-border pt-5">
+              <p className="font-heading text-sm font-medium tracking-[0.14em] text-primary">02</p>
+              <h3 className="mt-3 text-2xl font-medium tracking-[-0.035em]">Pay {price}</h3>
               <p className="mt-3 text-muted-foreground">
                 {priceNote} You pay when a spot is open and you choose to go ahead.
               </p>
             </li>
-            <li>
-              <p className="font-heading text-3xl text-primary">03</p>
-              <h3 className="mt-2 text-2xl">Get a written report</h3>
+            <li className="border-t border-border pt-5">
+              <p className="font-heading text-sm font-medium tracking-[0.14em] text-primary">03</p>
+              <h3 className="mt-3 text-2xl font-medium tracking-[-0.035em]">Get a written report</h3>
               <p className="mt-3 text-muted-foreground">
                 Usually {turnaround} after your materials and payment arrive. Technology drafts the report. Dr.
                 Streitz reviews it and signs off. He does not hand-write every line.
@@ -194,7 +194,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
             </p>
           </div>
           <div className="md:col-span-8">
-            <ol className="divide-y divide-border rounded-xl border border-border bg-card">
+            <ol className="divide-y divide-border border-y border-border">
               {reportItems.map((item, index) => (
                 <li key={item} className="flex gap-4 px-5 py-4 md:px-6">
                   <span className="font-heading text-lg text-primary">{String(index + 1).padStart(2, "0")}</span>
@@ -207,7 +207,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
         </div>
       </section>
 
-      <section className="border-t border-border bg-card/30">
+      <section className="border-t border-border">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
           <SampleReport />
         </div>
@@ -237,9 +237,9 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
               Every report is drafted with technology, then reviewed and signed off by him. He does not hand-write
               every line. He is the dentist who signs the report you receive.
             </p>
-            <ul className="grid gap-2 pt-2 text-sm sm:grid-cols-2">
+            <ul className="grid gap-0 border-t border-border pt-2 text-sm sm:grid-cols-2">
               {founder.fellowships.map((item) => (
-                <li key={item.abbr} className="rounded-lg border border-border bg-card px-4 py-3">
+                <li key={item.abbr} className="border-b border-border py-3 sm:pr-6">
                   <span className="block font-semibold">{item.abbr}</span>
                   <span className="text-muted-foreground">{item.expansion}</span>
                 </li>
@@ -249,7 +249,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
         </div>
       </section>
 
-      <section className="border-t border-border bg-card/40">
+      <section className="border-t border-border">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
           <p className="text-sm font-semibold tracking-[0.16em] text-primary uppercase">From his clinical practice</p>
           <div className="mt-3">
@@ -281,7 +281,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
         </div>
       </section>
 
-      <section id="reserve" className="border-t border-border bg-muted/40">
+      <section id="reserve" className="border-t border-border">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
           <ReserveForm offerId={offerId} page={offer.path} />
         </div>

@@ -19,7 +19,7 @@ import {
 } from "@/config/site";
 
 const fieldClass =
-  "h-11 rounded-lg bg-card px-3 text-base md:text-base focus-visible:ring-primary/30";
+  "h-11 rounded-none bg-transparent px-3 text-base md:text-base focus-visible:ring-primary/30";
 
 export function ReserveForm({ offerId, page }: { offerId: OfferId; page: TrackedPage }) {
   const [name, setName] = useState("");
@@ -72,7 +72,7 @@ export function ReserveForm({ offerId, page }: { offerId: OfferId; page: Tracked
 
   if (done) {
     return (
-      <div className="rounded-xl border border-border bg-card p-7 md:p-9" role="status">
+      <div className="border-t border-border pt-8" role="status">
         <p className="text-sm font-semibold tracking-[0.14em] text-primary uppercase">Reservation received</p>
         <h3 className="mt-3 font-heading text-3xl">You’re on the list.</h3>
         <p className="mt-4 leading-relaxed">
@@ -99,7 +99,7 @@ export function ReserveForm({ offerId, page }: { offerId: OfferId; page: Tracked
   }
 
   return (
-    <form onSubmit={onSubmit} className="relative rounded-xl border border-border bg-card p-7 md:p-9" noValidate>
+    <form onSubmit={onSubmit} className="relative border-t border-border pt-8" noValidate>
       <div className="max-w-xl">
         <h3 className="font-heading text-3xl">Reserve a spot</h3>
         <p className="mt-3 leading-relaxed text-muted-foreground">

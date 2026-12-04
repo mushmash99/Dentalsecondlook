@@ -4,6 +4,8 @@ A small marketing site to test demand for an asynchronous, dentist-reviewed trea
 
 The brand name and both prices live in [`src/config/site.ts`](src/config/site.ts). Review quotes, when Dr. Streitz supplies them, go in [`src/data/testimonials.ts`](src/data/testimonials.ts). Leave those slots blank until the words are real.
 
+Type is self-hosted in `src/fonts`: Bricolage Grotesque for headings and Hanken Grotesk for text, both under the SIL Open Font License (`src/fonts/OFL.txt`).
+
 The sample radiograph report on both offer pages is [`src/data/sample-report.ts`](src/data/sample-report.ts). Tooth findings, the summary, and marker positions are edited there. To use a different X-ray, put the file in `public/radiographs/`, point `radiograph.src` at it, replace the credit, and move the marker coordinates. Leave clinical fields blank until they are real.
 
 ## Offers

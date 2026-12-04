@@ -7,15 +7,15 @@ export function PracticeReviews() {
       <p className="mt-4 max-w-2xl text-lg">{practiceReputation.praise}</p>
       <p className="mt-3 max-w-2xl text-sm text-muted-foreground">{practiceReputation.attribution}</p>
 
-      <ul className="mt-10 grid gap-4 md:grid-cols-3">
+      <ul className="mt-12 grid border-t border-border md:grid-cols-3">
         {practiceReviews.map((review, index) => {
           const quote = reviewQuote(review);
           const name = reviewName(review);
           return (
-            <li key={review.id}>
+            <li key={review.id} className={index > 0 ? "border-t border-border md:border-t-0 md:border-l" : ""}>
               {quote ? (
-                <figure className="flex h-full flex-col rounded-xl border border-border bg-card p-6">
-                  <blockquote className="font-heading text-xl leading-snug text-foreground">“{quote}”</blockquote>
+                <figure className="flex h-full flex-col py-8 md:px-6 md:first:pl-0">
+                  <blockquote className="font-heading text-xl leading-snug font-medium tracking-[-0.03em] text-foreground">“{quote}”</blockquote>
                   <figcaption className="mt-6 text-sm">
                     <span className="block font-semibold">
                       {name || "TODO: first name and last initial"}
@@ -24,8 +24,8 @@ export function PracticeReviews() {
                   </figcaption>
                 </figure>
               ) : (
-                <figure className="flex h-full flex-col rounded-xl border border-dashed border-primary/40 bg-muted/50 p-6">
-                  <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">
+                <figure className="flex h-full flex-col py-8 md:px-6">
+                  <p className="text-[0.68rem] font-semibold tracking-[0.16em] text-primary uppercase">
                     TODO · Quote slot {index + 1}
                   </p>
                   <p className="mt-4 text-sm leading-relaxed text-muted-foreground">

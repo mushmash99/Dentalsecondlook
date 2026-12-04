@@ -61,7 +61,7 @@ export function SampleReport() {
         </p>
       ) : null}
 
-      <div className="mt-6 rounded-xl border border-primary/30 bg-primary/5 px-5 py-4 text-sm leading-relaxed">
+      <div className="mt-8 border-l-2 border-primary pl-5 text-sm leading-relaxed">
         <p className="font-semibold text-foreground">An in-person clinical exam is always necessary.</p>
         <p className="mt-1 text-muted-foreground">
           This is an educational sample of the report format. It is not a diagnosis, it does not establish a
@@ -71,7 +71,7 @@ export function SampleReport() {
       </div>
 
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div role="group" aria-label="Tooth numbering system" className="inline-flex rounded-lg border border-border bg-card p-1">
+        <div role="group" aria-label="Tooth numbering system" className="inline-flex border border-border">
           <NumberingButton
             pressed={system === "universal"}
             onClick={() => setSystem("universal")}
@@ -91,7 +91,7 @@ export function SampleReport() {
 
       <div className="mt-5 grid items-start gap-6 lg:grid-cols-5">
         <div className="lg:col-span-3">
-          <div className="overflow-x-auto rounded-xl bg-zinc-950 shadow-sm">
+          <div className="overflow-x-auto border border-border bg-zinc-950">
             <div className="relative min-w-[40rem]">
               <Image
                 src={sampleReport.radiograph.src}
@@ -160,7 +160,7 @@ export function SampleReport() {
               restoration={selectedRestorationMarker}
             />
           ) : selectedRestorationMarker ? (
-            <div className="rounded-xl border border-border bg-card p-5">
+            <div className="border-t border-border pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
               <p className="text-sm font-semibold text-primary">Restoration</p>
               <h3 className="mt-1 text-2xl">{selectedRestorationMarker.label}</h3>
             </div>
@@ -181,7 +181,7 @@ export function SampleReport() {
                 aria-pressed={active}
                 onClick={() => setSelection({ kind: "tooth", universal: item.universal })}
                 className={cn(
-                  "h-9 min-w-9 rounded-md border px-2 text-sm font-semibold tabular-nums",
+                  "h-9 min-w-9 border px-2 text-sm font-medium tabular-nums",
                   active
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-card text-foreground hover:border-primary/40",
@@ -196,7 +196,7 @@ export function SampleReport() {
       </div>
 
       {writtenTeeth.length > 0 ? (
-        <div className="mt-8 overflow-x-auto rounded-xl border border-border bg-card">
+        <div className="mt-8 overflow-x-auto border-y border-border">
           <table className="w-full min-w-[720px] text-left text-sm">
             <caption className="sr-only">Tooth-by-tooth findings that have been written</caption>
             <thead className="border-b border-border text-muted-foreground">
@@ -262,7 +262,7 @@ function ToothDetail({
   const written = rows.filter(([, value]) => fieldIsWritten(value));
 
   return (
-    <div className="rounded-xl border border-border bg-card p-5">
+    <div className="border-t border-border pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
       <p className="text-sm font-semibold text-primary">
         {system === "fdi" ? "FDI" : "Universal"} {number}
       </p>
@@ -311,7 +311,7 @@ function Summary() {
       {written.length > 0 ? (
         <div className="mt-4 grid gap-4 md:grid-cols-3">
           {written.map(([label, value]) => (
-            <div key={label} className="rounded-xl border border-border bg-card p-5">
+            <div key={label} className="border-t border-border pt-4">
               <p className="text-sm font-semibold text-primary">{label}</p>
               <p className="mt-2 leading-relaxed">{value}</p>
             </div>
@@ -355,7 +355,7 @@ function NumberingButton({
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        "h-9 rounded-md px-3 text-sm font-semibold",
+        "h-9 px-3 text-sm font-medium tracking-[-0.01em]",
         pressed ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
       )}
     >
