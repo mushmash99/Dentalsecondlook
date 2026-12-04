@@ -5,6 +5,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { PracticeReviews } from "@/components/practice-reviews";
+import { SampleReport } from "@/components/sample-report";
 import { ReserveForm } from "@/components/reserve-form";
 import { MobileReserveBar, ReviewCta } from "@/components/review-cta";
 import { TrackView } from "@/components/track-view";
@@ -26,6 +27,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
 
   const reportItems = implant
     ? [
+        "A tooth-by-tooth reading of the radiographs, with the teeth numbered on the image.",
         "What in the implant, All-on-4, or full-arch plan appears necessary.",
         "What can reasonably wait.",
         "What looks optional.",
@@ -34,6 +36,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
         "Line items that are unclear and worth confirming before you proceed.",
       ]
     : [
+        "A tooth-by-tooth reading of the radiographs, with the teeth numbered on the image.",
         "What in the plan appears necessary now.",
         "What can reasonably wait.",
         "What looks optional.",
@@ -74,6 +77,10 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
     {
       q: "Will this lower my bill?",
       a: disclaimer.savings,
+    },
+    {
+      q: "What does the sample report show?",
+      a: "The layout of a radiograph review: a panoramic film, Universal or FDI tooth numbers, a note for each tooth, and a short summary. The sample film is a public-domain radiograph. Clinical notes are written for an actual review. They are not filled in on the sample.",
     },
     {
       q: "Will you collect my X-rays now?",
@@ -197,6 +204,12 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
             </ol>
             <p className="mt-4 text-sm text-muted-foreground">{disclaimer.savings}</p>
           </div>
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-card/30">
+        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+          <SampleReport />
         </div>
       </section>
 
