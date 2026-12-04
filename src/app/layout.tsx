@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+import { Fraunces, Source_Sans_3 } from "next/font/google";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { brand } from "@/config/site";
+import "./globals.css";
+
+const sourceSans = Source_Sans_3({
+  subsets: ["latin"],
+  variable: "--font-source-sans",
+  display: "swap",
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: `${brand.name} · Dentist-reviewed plan reviews`,
+    template: `%s · ${brand.name}`,
+  },
+  description: brand.description,
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className={`${sourceSans.variable} ${fraunces.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col">
+        <a
+          href="#content"
+          className="absolute left-4 top-4 z-50 -translate-y-24 rounded-md bg-card px-3 py-2 focus:translate-y-0"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        <div className="flex-1">{children}</div>
+        <SiteFooter />
+      </body>
+    </html>
+  );
+}
