@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   Accordion,
   AccordionContent,
@@ -145,6 +146,11 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
             </ReviewCta>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               This reserves a spot. Payment starts when a spot opens and you send your plan. No call.
+            </p>
+            <p className="mt-6 text-sm">
+              <Link href="/prices" className="font-semibold text-primary underline-offset-4 hover:underline">
+                Dental price guide
+              </Link>
             </p>
           </div>
         </aside>

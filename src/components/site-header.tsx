@@ -5,7 +5,7 @@ import { NavLinks } from "@/components/nav-links";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-background/95">
+    <header className="sticky top-0 z-30 border-b border-border bg-background">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-4 sm:flex-row sm:items-end sm:justify-between">
         <Link href="/" className="group">
           <span className="block font-heading text-[1.45rem] leading-none font-medium tracking-[-0.045em]">
@@ -25,12 +25,15 @@ export function SiteHeader() {
 
 function NavFallback() {
   return (
-    <nav aria-label="Offers" className="flex flex-wrap gap-x-5 gap-y-2">
+    <nav aria-label="Site" className="flex flex-wrap gap-x-5 gap-y-2">
       {offerList.map((offer) => (
-        <a key={offer.path} href={offer.path} className="text-sm font-semibold text-muted-foreground">
+        <a key={offer.path} href={offer.path} className="text-sm font-medium text-muted-foreground">
           {offer.navLabel}
         </a>
       ))}
+      <a href="/prices" className="text-sm font-medium text-muted-foreground">
+        Prices
+      </a>
     </nav>
   );
 }
