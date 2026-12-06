@@ -10,10 +10,13 @@ import { SampleReport } from "@/components/sample-report";
 import { ReserveForm } from "@/components/reserve-form";
 import { MobileReserveBar, ReviewCta } from "@/components/review-cta";
 import { TrackView } from "@/components/track-view";
+import { Credentials } from "@/components/credentials";
+import { TrustBar } from "@/components/trust-bar";
 import {
   disclaimer,
   formatPrice,
   founder,
+  implantDecision,
   markets,
   offers,
   priceNote,
@@ -95,7 +98,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
     },
     {
       q: "What do the credentials mean?",
-      a: `${founder.fullName} is a ${founder.training} dentist. DMD means Doctor of Dental Medicine. FAGD means ${founder.fellowships[0].expansion}. FICOI means ${founder.fellowships[1].expansion}. He has ${founder.yearsExperience} years of clinical experience and active dental licenses in Florida and Illinois. He no longer practices clinically.`,
+      a: `${founder.fullName} is a ${founder.training} dentist. DMD means Doctor of Dental Medicine. FAGD means ${founder.fellowships[0].expansion}. ${founder.fellowships[0].note} FICOI means ${founder.fellowships[1].expansion}. He also completed a ${founder.dentalXp}. He has ${founder.yearsExperience} years of clinical experience and active dental licenses in Florida and Illinois. He no longer practices clinically.`,
     },
   ];
 
@@ -103,80 +106,107 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
     <main id="content">
       <TrackView page={offer.path} />
 
-      <section className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-14 md:grid-cols-12 md:py-20">
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-12 pb-12 md:grid-cols-12 md:pt-16 md:pb-16">
         <div className="md:col-span-7">
-          <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-primary uppercase">{offer.name}</p>
-          <h1 className="mt-5 text-[clamp(2.6rem,5vw,4.35rem)] leading-[0.94] font-medium tracking-[-0.046em] text-balance">
-            {implant ? "Before you commit to an implant plan." : "Before you agree to the treatment plan."}
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed">
+          <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">{offer.name}</p>
+          <h1 className="mt-5 max-w-2xl text-[clamp(2.35rem,4.6vw,3.7rem)] leading-[1.05] font-normal tracking-[-0.028em] text-balance">
             {implant
-              ? `${price} for a dentist-reviewed report on an implant, All-on-4, or full-arch quote. Dr. Streitz is ${founder.training} and a ${founder.fellowships[1].expansion}. He no longer practices clinically, so he has no treatment of his own to sell you.`
-              : `${price} for a dentist-reviewed report on a plan you already have. Crowns, root canals, deep cleanings, fillings, extractions, and similar care. Dr. Streitz is ${founder.training}, with fellowships in general dentistry and oral implantology, and he no longer practices clinically.`}
-          </p>
-          <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
-            The report is drafted with technology, then he reviews it and signs off, usually {turnaround}.{" "}
-            {priceNote} For patients in {markets}.
-          </p>
-          <p className="mt-6 text-sm font-medium">
-            {founder.fullName}
+              ? `Before you spend ${implantDecision} on implants, get an independent expert opinion for ${price}.`
+              : `Is your dental treatment plan fair? An independent dentist reviews it for ${price}.`}
+          </h1>
+          <p className="mt-5 text-sm font-medium tracking-[0.01em] text-foreground">
+            {founder.name}, DMD
             <span className="text-muted-foreground">
               {" "}
-              · {founder.yearsExperience} years of clinical experience · Licensed in Florida and Illinois
+              · FAGD · FICOI · {founder.dentalXp} · {founder.yearsExperience} years
             </span>
           </p>
-          <div className="mt-8 hidden md:block">
-            <ReviewCta page={offer.path} className="h-12 px-6 text-base">
+          <div className="mt-8">
+            <ReviewCta page={offer.path} className="h-12 px-7 text-base">
               Get my review
             </ReviewCta>
           </div>
+          <p className="mt-4 max-w-md text-sm text-muted-foreground">
+            Written report, usually {turnaround}. {priceNote} This reserves a spot. No payment today.{" "}
+            <Link href="/prices" className="text-foreground underline decoration-gold underline-offset-4">
+              Dental price guide
+            </Link>
+          </p>
         </div>
+        <figure className="md:col-span-5">
+          <img
+            src={implant ? "/photos/reviewing-radiograph.jpg" : "/photos/consultation.jpg"}
+            alt={
+              implant
+                ? "A clinician looks at a dental radiograph with someone in a treatment chair. Not a photograph of Dr. Streitz or a FairPlan patient."
+                : "A clinician reviews imaging on a monitor in a bright treatment room. Not a photograph of Dr. Streitz or a FairPlan patient."
+            }
+            className="aspect-[4/5] w-full object-cover object-[center_20%]"
+          />
+        </figure>
+      </section>
 
-        <aside className="border-t border-border pt-8 md:col-span-5 md:sticky md:top-24 md:border-t-0 md:border-l md:pt-0 md:pl-12">
-          <div>
-            <p className="text-[0.72rem] font-semibold tracking-[0.16em] text-primary uppercase">Dentist-reviewed report</p>
-            <p className="mt-4 font-heading text-6xl font-medium tracking-[-0.05em] tabular-nums">{price}</p>
-            <p className="mt-2 text-sm text-muted-foreground">{priceNote}</p>
-            <p className="mt-4 leading-relaxed">
-              A small fee next to the size of the decision. Usually returned {turnaround} after the plan and payment
-              arrive.
-            </p>
-            <ReviewCta page={offer.path} className="mt-6 h-12 w-full text-base">
-              Get my review
-            </ReviewCta>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              This reserves a spot. Payment starts when a spot opens and you send your plan. No call.
-            </p>
-            <p className="mt-6 text-sm">
-              <Link href="/prices" className="font-semibold text-primary underline-offset-4 hover:underline">
-                Dental price guide
-              </Link>
+      <TrustBar />
+
+      <section className="border-b border-border">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-12 md:py-20">
+          <div className="md:col-span-5">
+            <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">The decision</p>
+            <h2 className="mt-4 text-3xl font-normal tracking-[-0.03em] md:text-4xl">
+              {implant ? `${price} against a ${implantDecision} choice.` : `${price} before you agree to the plan.`}
+            </h2>
+            <p className="mt-4 text-muted-foreground">
+              {implant
+                ? "The review fee is small beside an implant, All-on-4, or full-arch quote. It does not promise a lower price."
+                : "Crowns, root canals, deep cleanings, fillings, extractions, and the rest of a general plan. The review does not promise a lower price."}
             </p>
           </div>
-        </aside>
+          <ul className="border-t border-border md:col-span-7">
+            {(implant
+              ? [
+                  "A tooth-by-tooth analysis of the radiographs and the plan.",
+                  "What looks necessary, and what looks optional.",
+                  "A check on whether the fee looks fair.",
+                  "Questions to take back to your own dentist.",
+                  "Alternatives worth raising, including lower-cost ones when they exist.",
+                ]
+              : [
+                  "What appears necessary now, and what can wait.",
+                  "What looks optional.",
+                  "A check on whether the fee looks fair.",
+                  "Questions to take back to your own dentist.",
+                  "Alternatives worth raising, when they exist.",
+                ]
+            ).map((item) => (
+              <li key={item} className="border-b border-border py-4 leading-snug">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="border-t border-border">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-primary uppercase">How it works</p>
+          <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">How it works</p>
           <h2 className="mt-4 max-w-2xl text-3xl font-medium tracking-[-0.04em] md:text-4xl">Send the plan. Pay. Read the report.</h2>
           <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-12">
             <li className="border-t border-border pt-5">
-              <p className="font-heading text-sm font-medium tracking-[0.14em] text-primary">01</p>
+              <p className="font-heading text-sm tracking-[0.14em] text-gold">01</p>
               <h3 className="mt-3 text-2xl font-medium tracking-[-0.035em]">Upload the plan</h3>
               <p className="mt-3 text-muted-foreground">
                 Send the treatment plan and the quote you were given. No appointment, and no live call.
               </p>
             </li>
             <li className="border-t border-border pt-5">
-              <p className="font-heading text-sm font-medium tracking-[0.14em] text-primary">02</p>
+              <p className="font-heading text-sm tracking-[0.14em] text-gold">02</p>
               <h3 className="mt-3 text-2xl font-medium tracking-[-0.035em]">Pay {price}</h3>
               <p className="mt-3 text-muted-foreground">
                 {priceNote} You pay when a spot is open and you choose to go ahead.
               </p>
             </li>
             <li className="border-t border-border pt-5">
-              <p className="font-heading text-sm font-medium tracking-[0.14em] text-primary">03</p>
+              <p className="font-heading text-sm tracking-[0.14em] text-gold">03</p>
               <h3 className="mt-3 text-2xl font-medium tracking-[-0.035em]">Get a written report</h3>
               <p className="mt-3 text-muted-foreground">
                 Usually {turnaround} after your materials and payment arrive. Technology drafts the report. Dr.
@@ -219,39 +249,9 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
         </div>
       </section>
 
-      <section className="border-t border-border">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-12 md:py-20">
-          <div className="md:col-span-4">
-            <p className="text-sm font-semibold tracking-[0.16em] text-primary uppercase">The dentist</p>
-            <h2 className="mt-3 text-3xl md:text-4xl">{founder.fullName}</h2>
-            <p className="mt-4 text-muted-foreground">
-              {founder.training}. Two fellowships. No clinical practice of his own.
-            </p>
-          </div>
-          <div className="md:col-span-8 space-y-4 leading-relaxed">
-            <p>
-              {implant
-                ? "The implant review leans on his FICOI fellowship, the Fellow of the International Congress of Oral Implantologists. He also holds FAGD, Fellow of the Academy of General Dentistry."
-                : "The treatment-plan review leans on a broad general practice. He holds FAGD, Fellow of the Academy of General Dentistry, and FICOI, Fellow of the International Congress of Oral Implantologists."}
-            </p>
-            <p>
-              He has {founder.yearsExperience} years of clinical experience and active dental licenses in Florida and
-              Illinois. He no longer practices clinically. There is no treatment of his own to recommend, and no chair
-              to fill. That is the point of an independent review.
-            </p>
-            <p>
-              Every report is drafted with technology, then reviewed and signed off by him. He does not hand-write
-              every line. He is the dentist who signs the report you receive.
-            </p>
-            <ul className="grid gap-0 border-t border-border pt-2 text-sm sm:grid-cols-2">
-              {founder.fellowships.map((item) => (
-                <li key={item.abbr} className="border-b border-border py-3 sm:pr-6">
-                  <span className="block font-semibold">{item.abbr}</span>
-                  <span className="text-muted-foreground">{item.expansion}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <section className="border-t border-border bg-white">
+        <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
+          <Credentials emphasis={implant} />
         </div>
       </section>
 

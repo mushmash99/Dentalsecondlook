@@ -20,17 +20,28 @@ export const founder = {
   training: "U.S.-trained",
   yearsExperience: 12,
   licenses: ["Florida", "Illinois"] as const,
+  dentalXp: "Dental XP implant fellowship",
+  reviews: "1,000+ five-star Google reviews from his clinical practice",
+  character: "Patients consistently praised his honesty and integrity.",
   fellowships: [
     {
       abbr: "FAGD",
       expansion: "Fellow, Academy of General Dentistry",
+      note: "Among the youngest in Illinois to earn it.",
     },
     {
       abbr: "FICOI",
       expansion: "Fellow, International Congress of Oral Implantologists",
+      note: "A fellowship in oral implantology.",
     },
   ],
 } as const;
+
+/** The decision size named by the founder for implant quotes. Not a promised fee. */
+export const implantDecision = "$15,000–$25,000";
+
+export const practiceNote =
+  "Credential marks are set in type. Official organization logos are not used.";
 
 export const turnaround = "within 48 hours";
 

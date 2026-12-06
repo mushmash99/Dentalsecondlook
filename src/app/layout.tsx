@@ -6,7 +6,7 @@ import { brand } from "@/config/site";
 import "./globals.css";
 
 const display = localFont({
-  src: "../fonts/bricolage-grotesque-latin.woff2",
+  src: "../fonts/newsreader-latin.woff2",
   variable: "--font-display",
   display: "swap",
   weight: "200 800",
@@ -14,10 +14,10 @@ const display = localFont({
 });
 
 const body = localFont({
-  src: "../fonts/hanken-grotesk-latin.woff2",
+  src: "../fonts/instrument-sans-latin.woff2",
   variable: "--font-body",
   display: "swap",
-  weight: "100 900",
+  weight: "400 700",
   fallback: ["sans-serif"],
 });
 

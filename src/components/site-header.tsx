@@ -8,11 +8,11 @@ export function SiteHeader() {
     <header className="sticky top-0 z-30 border-b border-border bg-background">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-4 sm:flex-row sm:items-end sm:justify-between">
         <Link href="/" className="group">
-          <span className="block font-heading text-[1.45rem] leading-none font-medium tracking-[-0.045em]">
+          <span className="block font-heading text-[1.65rem] leading-none font-normal tracking-[-0.03em]">
             {brand.name}
           </span>
-          <span className="mt-1.5 block text-[0.68rem] font-semibold tracking-[0.18em] text-primary uppercase">
-            Dentist-reviewed plan reviews
+          <span className="mt-1.5 block text-[0.68rem] font-semibold tracking-[0.18em] text-gold uppercase">
+            Independent review
           </span>
         </Link>
         <Suspense fallback={<NavFallback />}>
