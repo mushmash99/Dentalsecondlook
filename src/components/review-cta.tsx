@@ -39,10 +39,12 @@ export function MobileReserveBar({
   page,
   price,
   note,
+  label = "Get my review",
 }: {
   page: TrackedPage;
   price: string;
   note: string;
+  label?: string;
 }) {
   const [visible, setVisible] = useState(false);
 
@@ -63,7 +65,7 @@ export function MobileReserveBar({
           <p className="mt-1 text-xs text-muted-foreground">{note}</p>
         </div>
         <ReviewCta page={page} className="h-11 px-4 text-sm">
-          Get my review
+          {label}
         </ReviewCta>
       </div>
     </div>

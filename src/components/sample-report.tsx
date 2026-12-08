@@ -27,7 +27,7 @@ const reportTitle = filled
   ? `Sample report — findings by Dr. ${founder.fullName}`
   : "Sample report";
 
-export function SampleReport() {
+export function SampleReport({ preview = false }: { preview?: boolean | "phone" }) {
   const [system, setSystem] = useState<NumberingSystem>("universal");
   const [selection, setSelection] = useState<Selection>({ kind: "tooth", universal: 8 });
   const visibleRestorations = sampleReport.restorations.filter(restorationIsVisible);
@@ -43,6 +43,43 @@ export function SampleReport() {
       : linkedTooth == null
         ? undefined
         : sampleReport.teeth.find((item) => item.universal === linkedTooth);
+
+  if (preview) {
+    const phone = preview === "phone";
+    const film = (
+      <FilmStage
+        system={system}
+        selection={selection}
+        onSelectTooth={(universal) => setSelection({ kind: "tooth", universal })}
+        onSelectRestoration={(id) => setSelection({ kind: "restoration", id })}
+        visibleRestorations={visibleRestorations}
+        compact
+      />
+    );
+    const chart = selectedTooth ? (
+      <ToothDetail system={system} toothRecord={selectedTooth} restoration={selectedRestorationMarker} compact />
+    ) : null;
+
+    return (
+      <div className={phone ? "w-[400px] bg-white text-foreground" : "w-[880px] bg-white text-foreground"}>
+        <div className="flex h-11 items-center justify-between border-b border-border px-4">
+          <p className="font-heading text-lg leading-none tracking-[-0.02em]">Sample report</p>
+          <p className="text-[11px] font-medium tracking-[0.14em] text-gold uppercase">Universal 1–32</p>
+        </div>
+        {phone ? (
+          <div>
+            <div className="bg-zinc-950">{film}</div>
+            <div className="h-44 overflow-hidden border-t border-border p-3">{chart}</div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-5">
+            <div className="col-span-3 bg-zinc-950">{film}</div>
+            <div className="col-span-2 overflow-hidden border-l border-border p-3">{chart}</div>
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div id="sample-report">
@@ -91,55 +128,13 @@ export function SampleReport() {
 
       <div className="mt-5 grid items-start gap-6 lg:grid-cols-5">
         <div className="lg:col-span-3">
-          <div className="overflow-x-auto border border-border bg-zinc-950">
-            <div className="relative min-w-[40rem]">
-              <Image
-                src={sampleReport.radiograph.src}
-                alt="Sample panoramic radiograph with a tooth-numbering overlay. The numbers are not a diagnosis."
-                width={sampleReport.radiograph.width}
-                height={sampleReport.radiograph.height}
-                className="block h-auto w-full"
-                loading="eager"
-                sizes="(min-width: 1024px) 720px, 100vw"
-              />
-              {sampleReport.teeth.map((item) => {
-                const active = selection.kind === "tooth" && selection.universal === item.universal;
-                return (
-                  <button
-                    key={item.universal}
-                    type="button"
-                    style={{ left: `${item.x}%`, top: `${item.y}%` }}
-                    aria-pressed={active}
-                    aria-label={`Tooth ${formatToothNumber(item.universal, system)}`}
-                    onClick={() => setSelection({ kind: "tooth", universal: item.universal })}
-                    className={cn(
-                      "absolute z-10 flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/90 bg-zinc-950/80 text-[10px] font-semibold text-white shadow-sm",
-                      active && "z-20 size-8 border-white bg-primary text-[11px] ring-2 ring-white",
-                    )}
-                  >
-                    {formatToothNumber(item.universal, system)}
-                  </button>
-                );
-              })}
-              {visibleRestorations.map((marker) => {
-                const active = selection.kind === "restoration" && selection.id === marker.id;
-                return (
-                  <button
-                    key={marker.id}
-                    type="button"
-                    style={{ left: `${marker.x}%`, top: `${marker.y}%` }}
-                    aria-pressed={active}
-                    aria-label={marker.label}
-                    onClick={() => setSelection({ kind: "restoration", id: marker.id })}
-                    className={cn(
-                      "absolute z-10 size-3.5 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-white bg-amber-100 shadow-sm",
-                      active && "z-20 size-5 ring-2 ring-white",
-                    )}
-                  />
-                );
-              })}
-            </div>
-          </div>
+          <FilmStage
+            system={system}
+            selection={selection}
+            onSelectTooth={(universal) => setSelection({ kind: "tooth", universal })}
+            onSelectRestoration={(id) => setSelection({ kind: "restoration", id })}
+            visibleRestorations={visibleRestorations}
+          />
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
             Image: “{sampleReport.radiograph.credit.title}” by {sampleReport.radiograph.credit.author},{" "}
             <a
@@ -240,14 +235,87 @@ export function SampleReport() {
   );
 }
 
+function FilmStage({
+  system,
+  selection,
+  onSelectTooth,
+  onSelectRestoration,
+  visibleRestorations,
+  compact = false,
+}: {
+  system: NumberingSystem;
+  selection: Selection;
+  onSelectTooth: (universal: number) => void;
+  onSelectRestoration: (id: string) => void;
+  visibleRestorations: RestorationMarker[];
+  compact?: boolean;
+}) {
+  return (
+    <div className={compact ? "relative" : "overflow-x-auto border border-border bg-zinc-950"}>
+      <div className={compact ? "relative" : "relative min-w-[40rem]"}>
+        <Image
+          src={sampleReport.radiograph.src}
+          alt="Sample panoramic radiograph with a tooth-numbering overlay. The numbers are not a diagnosis."
+          width={sampleReport.radiograph.width}
+          height={sampleReport.radiograph.height}
+          className="block h-auto w-full"
+          loading="eager"
+          sizes={compact ? "640px" : "(min-width: 1024px) 720px, 100vw"}
+        />
+        {sampleReport.teeth.map((item) => {
+          const active = selection.kind === "tooth" && selection.universal === item.universal;
+          return (
+            <button
+              key={item.universal}
+              type="button"
+              style={{ left: `${item.x}%`, top: `${item.y}%` }}
+              aria-pressed={active}
+              aria-label={`Tooth ${formatToothNumber(item.universal, system)}`}
+              onClick={() => onSelectTooth(item.universal)}
+              className={cn(
+                "absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/90 bg-zinc-950/80 font-semibold text-white",
+                compact ? "size-5 text-[9px]" : "size-6 text-[10px]",
+                active && "z-20 border-white bg-primary ring-2 ring-white",
+                active && (compact ? "size-6" : "size-8 text-[11px]"),
+              )}
+            >
+              {formatToothNumber(item.universal, system)}
+            </button>
+          );
+        })}
+        {visibleRestorations.map((marker) => {
+          const active = selection.kind === "restoration" && selection.id === marker.id;
+          return (
+            <button
+              key={marker.id}
+              type="button"
+              style={{ left: `${marker.x}%`, top: `${marker.y}%` }}
+              aria-pressed={active}
+              aria-label={marker.label}
+              onClick={() => onSelectRestoration(marker.id)}
+              className={cn(
+                "absolute z-10 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-white bg-amber-100",
+                compact ? "size-2.5" : "size-3.5",
+                active && "z-20 ring-2 ring-white",
+              )}
+            />
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function ToothDetail({
   system,
   toothRecord,
   restoration,
+  compact = false,
 }: {
   system: NumberingSystem;
   toothRecord: ToothFindings | undefined;
   restoration: RestorationMarker | undefined;
+  compact?: boolean;
 }) {
   if (!toothRecord) return null;
   const number = formatToothNumber(toothRecord.universal, system);
@@ -262,11 +330,11 @@ function ToothDetail({
   const written = rows.filter(([, value]) => fieldIsWritten(value));
 
   return (
-    <div className="border-t border-border pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+    <div className={compact ? "" : "border-t border-border pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8"}>
       <p className="text-sm font-semibold text-primary">
         {system === "fdi" ? "FDI" : "Universal"} {number}
       </p>
-      <h3 className="mt-1 text-2xl">Tooth {number}</h3>
+      <h3 className={compact ? "mt-1 text-lg" : "mt-1 text-2xl"}>Tooth {number}</h3>
       {restoration ? <p className="mt-2 text-sm font-medium">{restoration.label}</p> : null}
       {written.length > 0 ? (
         <dl className="mt-4 space-y-3">

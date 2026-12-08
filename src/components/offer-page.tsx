@@ -11,6 +11,8 @@ import { ReserveForm } from "@/components/reserve-form";
 import { MobileReserveBar, ReviewCta } from "@/components/review-cta";
 import { TrackView } from "@/components/track-view";
 import { Credentials } from "@/components/credentials";
+import { ProductShot } from "@/components/product-shot";
+import { ReviewProof } from "@/components/review-proof";
 import { TrustBar } from "@/components/trust-bar";
 import {
   disclaimer,
@@ -106,44 +108,41 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
     <main id="content">
       <TrackView page={offer.path} />
 
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-12 pb-12 md:grid-cols-12 md:pt-16 md:pb-16">
-        <div className="md:col-span-7">
+      <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 pt-8 pb-10 md:grid-cols-12 md:pt-14 md:pb-14">
+        <div className="md:col-span-6">
           <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">{offer.name}</p>
-          <h1 className="mt-5 max-w-2xl text-[clamp(2.35rem,4.6vw,3.7rem)] leading-[1.05] font-normal tracking-[-0.028em] text-balance">
+          <h1 className="mt-4 max-w-xl text-[clamp(2.15rem,4.2vw,3.35rem)] leading-[1.06] font-normal tracking-[-0.028em] text-balance">
             {implant
               ? `Before you spend ${implantDecision} on implants, get an independent expert opinion for ${price}.`
-              : `Is your dental treatment plan fair? An independent dentist reviews it for ${price}.`}
+              : "Is your treatment plan fair?"}
           </h1>
-          <p className="mt-5 text-sm font-medium tracking-[0.01em] text-foreground">
-            {founder.name}, DMD
-            <span className="text-muted-foreground">
-              {" "}
-              · FAGD · FICOI · {founder.dentalXp} · {founder.yearsExperience} years
-            </span>
-          </p>
-          <div className="mt-8">
+          {implant ? null : (
+            <p className="mt-4 max-w-lg text-lg leading-snug">
+              An independent, double-fellowship dentist reviews it for {price}.
+            </p>
+          )}
+          <ReviewProof />
+          <div className="mt-6 md:hidden">
+            <ProductShot withPhone={implant} />
+          </div>
+          <div className="mt-6">
             <ReviewCta page={offer.path} className="h-12 px-7 text-base">
-              Get my review
+              {implant ? "Review my implant quote" : "Get my review"}
             </ReviewCta>
           </div>
-          <p className="mt-4 max-w-md text-sm text-muted-foreground">
-            Written report, usually {turnaround}. {priceNote} This reserves a spot. No payment today.{" "}
+          <p className="mt-3 text-sm text-muted-foreground">
+            Dentist-reviewed written report · typically within 48 hours.
+          </p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            {priceNote}{" "}
             <Link href="/prices" className="text-foreground underline decoration-gold underline-offset-4">
               Dental price guide
             </Link>
           </p>
         </div>
-        <figure className="md:col-span-5">
-          <img
-            src={implant ? "/photos/reviewing-radiograph.jpg" : "/photos/consultation.jpg"}
-            alt={
-              implant
-                ? "A clinician looks at a dental radiograph with someone in a treatment chair. Not a photograph of Dr. Streitz or a FairPlan patient."
-                : "A clinician reviews imaging on a monitor in a bright treatment room. Not a photograph of Dr. Streitz or a FairPlan patient."
-            }
-            className="aspect-[4/5] w-full object-cover object-[center_20%]"
-          />
-        </figure>
+        <div className="hidden md:col-span-6 md:block">
+          <ProductShot withPhone={implant} />
+        </div>
       </section>
 
       <TrustBar />
@@ -293,7 +292,12 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
         </div>
       </section>
 
-      <MobileReserveBar page={offer.path} price={price} note={`${priceNote} Within 48 hours.`} />
+      <MobileReserveBar
+        page={offer.path}
+        price={price}
+        label={implant ? "Review my implant quote" : "Get my review"}
+        note="Dentist-reviewed · typically within 48 hours"
+      />
     </main>
   );
 }

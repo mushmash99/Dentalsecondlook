@@ -1,6 +1,8 @@
 # Photo credits
 
-These photographs are generic. None of them show Dr. Dan Streitz, and none of them show a patient of this service. His portrait is a marked empty slot in the credentials section.
+These photographs are not shown in the page heroes. A face in them could be mistaken for Dr. Streitz, and the empty clinic reads like a property listing. Heroes use the sample report, drawn by the site itself inside original device frames. His portrait remains an empty slot in the credentials section.
+
+The files below stay in the repository with their licenses, and are not used as portraits of him.
 
 | File | What it shows | Source | License |
 | --- | --- | --- | --- |

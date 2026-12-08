@@ -147,7 +147,7 @@ export function qualifiesForClinicalSecondOpinion(country: string, region: strin
 }
 
 export function formatPrice(amount: number) {
-  return `US$${new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(amount)}`;
+  return `$${new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(amount)}`;
 }
 
 export const priceNote = "Prices in USD.";

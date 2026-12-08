@@ -1,9 +1,11 @@
 import { Credentials } from "@/components/credentials";
 import { PracticeReviews } from "@/components/practice-reviews";
+import { ProductShot } from "@/components/product-shot";
+import { ReviewProof } from "@/components/review-proof";
 import { TrackView } from "@/components/track-view";
 import { TrackedLink } from "@/components/tracked-link";
 import { TrustBar } from "@/components/trust-bar";
-import { disclaimer, formatPrice, founder, markets, offerList, priceNote, turnaround } from "@/config/site";
+import { disclaimer, formatPrice, markets, offerList, priceNote, turnaround } from "@/config/site";
 
 export default function HomePage() {
   const treatment = offerList[1];
@@ -13,28 +15,28 @@ export default function HomePage() {
     <main id="content">
       <TrackView page="/" />
 
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-12 pb-14 md:grid-cols-12 md:pt-20 md:pb-20">
-        <div className="md:col-span-7">
+      <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 pt-8 pb-12 md:grid-cols-12 md:gap-10 md:pt-14 md:pb-16">
+        <div className="md:col-span-6">
           <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">Independent dental review</p>
-          <h1 className="mt-5 max-w-xl text-[clamp(2.7rem,5.6vw,4.6rem)] leading-[1.02] font-normal tracking-[-0.03em] text-balance">
+          <h1 className="mt-4 max-w-xl text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.02] font-normal tracking-[-0.03em] text-balance">
             Is your dental treatment plan fair?
           </h1>
-          <p className="mt-6 max-w-lg text-xl leading-snug">
+          <p className="mt-4 max-w-lg text-lg leading-snug">
             An independent dentist reviews it for {formatPrice(treatment.price)}. An implant quote, for{" "}
             {formatPrice(implants.price)}.
           </p>
-          <p className="mt-4 max-w-lg text-muted-foreground">
-            {founder.fullName} no longer practices clinically, so he has nothing to sell you in the chair. Written
-            report, usually {turnaround}. {priceNote}
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <ReviewProof />
+          <div className="mt-6 md:hidden">
+            <ProductShot />
+          </div>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <TrackedLink
               href={treatment.path}
               page="/"
               detail={treatment.path}
               className="inline-flex h-12 items-center justify-center bg-primary px-6 text-sm font-medium text-primary-foreground"
             >
-              Review a treatment plan
+              Get my review
             </TrackedLink>
             <TrackedLink
               href={implants.path}
@@ -42,17 +44,16 @@ export default function HomePage() {
               detail={implants.path}
               className="inline-flex h-12 items-center justify-center border border-foreground px-6 text-sm font-medium"
             >
-              Review an implant quote
+              Review my implant quote
             </TrackedLink>
           </div>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Dentist-reviewed written report · typically within 48 hours. {priceNote}
+          </p>
         </div>
-        <figure className="md:col-span-5">
-          <img
-            src="/photos/clinic-interior.jpg"
-            alt="A bright, empty modern treatment room. Not Dr. Streitz’s office, and not a FairPlan patient."
-            className="aspect-[4/3] w-full object-cover md:aspect-[4/5]"
-          />
-        </figure>
+        <div className="hidden md:col-span-6 md:block">
+          <ProductShot />
+        </div>
       </section>
 
       <TrustBar />
@@ -72,7 +73,6 @@ export default function HomePage() {
               <p className="mt-8 font-heading text-6xl font-normal tracking-[-0.03em] tabular-nums">
                 {formatPrice(offer.price)}
               </p>
-              <p className="mt-2 text-sm text-muted-foreground">{priceNote}</p>
               <p className="mt-5 max-w-sm leading-snug text-muted-foreground">
                 Dentist-reviewed written report, usually {turnaround}. No phone call.
               </p>
