@@ -259,7 +259,7 @@ export const priceGuideFaqs = [
   {
     question: "Do the ranges apply outside the United States?",
     answer:
-      "The figures, once added, will be in US dollars and reflect Dr. Streitz’s clinical experience. Fees in Canada, the United Kingdom, the European Union, Australia, and New Zealand can differ a great deal. The guide is still a way to see what tends to change a fee.",
+      "The figures, once added, will be in US dollars and reflect Dr. Streitz’s own fee guidance. Fees in Canada, the United Kingdom, the European Union, Australia, and New Zealand can differ a great deal. The guide is still a way to see what tends to change a fee.",
   },
   {
     question: "How is this different from FAIR Health?",

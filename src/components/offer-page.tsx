@@ -36,7 +36,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
         "What in the implant, All-on-4, or full-arch plan appears necessary.",
         "What can reasonably wait.",
         "What looks optional.",
-        "What a fair fee looks like for the proposed work, from Dr. Streitz’s clinical experience.",
+        "What a fair fee looks like for the proposed work, in Dr. Streitz’s professional judgment.",
         "Questions to raise with your own dentist, including lower-cost alternatives when they exist.",
         "Line items that are unclear and worth confirming before you proceed.",
       ]
@@ -45,7 +45,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
         "What in the plan appears necessary now.",
         "What can reasonably wait.",
         "What looks optional.",
-        "What a fair fee looks like for the proposed work, from Dr. Streitz’s clinical experience.",
+        "What a fair fee looks like for the proposed work, in Dr. Streitz’s professional judgment.",
         "Questions to raise with your own dentist, including lower-cost alternatives when they exist.",
         "Items that are unclear and worth confirming before you proceed.",
       ];
