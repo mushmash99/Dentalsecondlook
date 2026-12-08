@@ -36,7 +36,7 @@ const globalForStore = globalThis as unknown as {
   __dslSchema?: Promise<void>;
 };
 
-/** Neon sets DATABASE_URL. The older Vercel Postgres integration sets POSTGRES_URL. */
+/** Neon’s pooled URL is DATABASE_URL. POSTGRES_URL is accepted if that is empty. The neon() client uses HTTPS, which Cloudflare Workers can call. */
 export function databaseUrl() {
   return process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim() || "";
 }

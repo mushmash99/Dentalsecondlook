@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { io } from "next/cache";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { LogoutButton } from "@/app/admin/logout-button";
 import { LoginForm } from "@/app/admin/login-form";
@@ -23,7 +23,7 @@ export default function AdminPage() {
 }
 
 async function AdminBody() {
-  await io();
+  await connection();
   const signedIn = await hasAdminSession();
   if (!signedIn) return <LoginForm />;
   if (!storeConfigured()) return <StoreMissing />;
