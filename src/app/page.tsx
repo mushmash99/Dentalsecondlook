@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Credentials } from "@/components/credentials";
+import { Headshot } from "@/components/headshot";
 import { PracticeReviews } from "@/components/practice-reviews";
 import { ProductShot } from "@/components/product-shot";
 import { ReviewProof } from "@/components/review-proof";
@@ -22,7 +23,13 @@ export default function HomePage() {
 
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 pt-8 pb-12 md:grid-cols-12 md:gap-10 md:pt-14 md:pb-16">
         <div className="md:col-span-6">
-          <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">Independent dental review</p>
+          <div className="flex items-center gap-4">
+            <Headshot size="sm" />
+            <div>
+              <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">Independent dental review</p>
+              <p className="mt-1.5 text-sm text-foreground">Dr. Dan Streitz, DMD</p>
+            </div>
+          </div>
           <h1 className="mt-4 max-w-xl text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.02] font-normal tracking-[-0.03em] text-balance">
             Is your dental treatment plan fair?
           </h1>

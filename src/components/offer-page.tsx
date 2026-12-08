@@ -11,6 +11,7 @@ import { ReserveForm } from "@/components/reserve-form";
 import { MobileReserveBar, ReviewCta } from "@/components/review-cta";
 import { TrackView } from "@/components/track-view";
 import { Credentials } from "@/components/credentials";
+import { Headshot } from "@/components/headshot";
 import { ProductShot } from "@/components/product-shot";
 import { ReviewProof } from "@/components/review-proof";
 import { TrustBar } from "@/components/trust-bar";
@@ -109,7 +110,13 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
 
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 pt-8 pb-10 md:grid-cols-12 md:pt-14 md:pb-14">
         <div className="md:col-span-6">
-          <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">{offer.name}</p>
+          <div className="flex items-center gap-4">
+            <Headshot size="sm" />
+            <div>
+              <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">{offer.name}</p>
+              <p className="mt-1.5 text-sm text-foreground">Reviewed by Dr. Dan Streitz, DMD</p>
+            </div>
+          </div>
           <h1 className="mt-4 max-w-xl text-[clamp(2.15rem,4.2vw,3.35rem)] leading-[1.06] font-normal tracking-[-0.028em] text-balance">
             {implant
               ? `Before you spend ${implantDecision} on implants, get an independent expert opinion for ${price}.`

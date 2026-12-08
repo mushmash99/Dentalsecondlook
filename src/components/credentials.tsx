@@ -1,3 +1,4 @@
+import { Headshot } from "@/components/headshot";
 import { founder, practiceNote } from "@/config/site";
 import { practiceReputation } from "@/data/testimonials";
 
@@ -21,7 +22,8 @@ export function Credentials({ emphasis = false }: { emphasis?: boolean }) {
   return (
     <div className="grid items-start gap-12 lg:grid-cols-12">
       <div className="lg:col-span-5">
-        <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">The dentist</p>
+        <Headshot />
+        <p className="mt-8 text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">The dentist</p>
         <h2 className="mt-4 text-4xl leading-[1.05] font-normal tracking-[-0.03em] md:text-5xl">
           {founder.name}
           <span className="mt-2 block text-[0.55em] tracking-[0.08em] text-gold uppercase">
@@ -36,7 +38,6 @@ export function Credentials({ emphasis = false }: { emphasis?: boolean }) {
         <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
           He does not sell treatment and has no chair to fill. He reviews and writes every report.
         </p>
-        <HeadshotSlot />
       </div>
       <div className="lg:col-span-7">
         <ul className="border-t border-border">
@@ -63,21 +64,5 @@ export function Credentials({ emphasis = false }: { emphasis?: boolean }) {
         <p className="mt-4 text-xs text-muted-foreground">{practiceNote}</p>
       </div>
     </div>
-  );
-}
-
-function HeadshotSlot() {
-  return (
-    <figure className="mt-8 max-w-xs">
-      <div className="flex aspect-[4/5] items-end border border-dashed border-foreground/25 bg-white p-5">
-        <figcaption>
-          <p className="text-[0.68rem] font-semibold tracking-[0.16em] text-gold uppercase">Portrait to be added</p>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Reserved for a photograph of Dr. Streitz. The clinicians elsewhere on this site are not him, and they are
-            not Dental Second Look patients.
-          </p>
-        </figcaption>
-      </div>
-    </figure>
   );
 }
