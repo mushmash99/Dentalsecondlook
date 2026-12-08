@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Credentials } from "@/components/credentials";
 import { Headshot } from "@/components/headshot";
 import { PracticeReviews } from "@/components/practice-reviews";
+import { homeReviews } from "@/data/reviews";
 import { ProductShot } from "@/components/product-shot";
 import { ReviewProof } from "@/components/review-proof";
 import { TrackView } from "@/components/track-view";
@@ -27,7 +28,7 @@ export default function HomePage() {
             <Headshot size="sm" />
             <div>
               <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">Independent dental review</p>
-              <p className="mt-1.5 text-sm text-foreground">Dr. Dan Streitz, DMD</p>
+              <p className="mt-1.5 text-sm text-foreground">Dr. Dan Streitz, DMD, FAGD, FICOI</p>
             </div>
           </div>
           <h1 className="mt-4 max-w-xl text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.02] font-normal tracking-[-0.03em] text-balance">
@@ -137,7 +138,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
           <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">From his clinical practice</p>
           <div className="mt-3">
-            <PracticeReviews />
+            <PracticeReviews reviews={homeReviews} />
           </div>
         </div>
       </section>
