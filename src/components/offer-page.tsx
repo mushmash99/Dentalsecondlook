@@ -61,7 +61,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
     },
     {
       q: "Does a dentist actually review the report?",
-      a: "Yes. The report is drafted with technology, then reviewed and signed off by Dr. Streitz before you receive it. He does not hand-write every line. Technology helps prepare a draft. It does not diagnose you, and it does not replace his review.",
+      a: "Yes. Dr. Streitz reviews and writes the report before you receive it.",
     },
     {
       q: "Is there a phone call?",
@@ -99,7 +99,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
     },
     {
       q: "What do the credentials mean?",
-      a: `${founder.fullName} is a ${founder.training} dentist. DMD means Doctor of Dental Medicine. FAGD means ${founder.fellowships[0].expansion}. ${founder.fellowships[0].note} FICOI means ${founder.fellowships[1].expansion}. He also completed a ${founder.dentalXp}. He has ${founder.yearsExperience} years of clinical experience and active dental licenses in Florida and Illinois. He no longer practices clinically.`,
+      a: `${founder.fullName} is a ${founder.training} dentist. DMD means Doctor of Dental Medicine. FAGD means ${founder.fellowships[0].expansion}. ${founder.fellowships[0].note} FICOI means ${founder.fellowships[1].expansion}. He also completed a ${founder.dentalXp}. He holds active dental licenses in Florida and Illinois. He no longer practices clinically.`,
     },
   ];
 
@@ -207,8 +207,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
               <p className="font-heading text-sm tracking-[0.14em] text-gold">03</p>
               <h3 className="mt-3 text-2xl font-medium tracking-[-0.035em]">Get a written report</h3>
               <p className="mt-3 text-muted-foreground">
-                Usually {turnaround} after your materials and payment arrive. Technology drafts the report. Dr.
-                Streitz reviews it and signs off. He does not hand-write every line.
+                Usually {turnaround} after your materials and payment arrive. Dr. Streitz reviews and writes the report.
               </p>
             </li>
           </ol>

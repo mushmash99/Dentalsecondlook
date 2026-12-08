@@ -116,12 +116,12 @@ export default function HomePage() {
               <p className="font-heading text-sm tracking-[0.14em] text-gold">03</p>
               <h3 className="mt-3 text-2xl font-normal tracking-[-0.03em]">Read the report</h3>
               <p className="mt-3 text-muted-foreground">
-                Drafted with technology, reviewed and signed off by Dr. Streitz, usually {turnaround}.
+                Reviewed and written by Dr. Streitz, usually {turnaround}.
               </p>
             </li>
           </ol>
           <p className="mt-8 max-w-2xl text-sm text-muted-foreground">
-            You can reserve a spot now. Reviews open soon. He does not hand-write every line. For patients in {markets}.
+            You can reserve a spot now. Reviews open soon. For patients in {markets}.
           </p>
         </div>
       </section>

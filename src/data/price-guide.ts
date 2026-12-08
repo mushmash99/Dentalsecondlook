@@ -37,7 +37,7 @@ export type PriceGuideGroup = {
 
 const emptyPrices: PriceAmounts = { low: "", typical: "", high: "" };
 
-export const priceEstimateLabel = "Dr. Streitz's estimate based on 12 years in practice";
+export const priceEstimateLabel = "Dr. Streitz's estimate";
 
 export const fairHealthUrl = "https://www.fairhealthconsumer.org/";
 

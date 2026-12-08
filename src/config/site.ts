@@ -23,7 +23,6 @@ export const founder = {
   credentials: "DMD, FAGD, FICOI",
   fullName: "Dan Streitz, DMD, FAGD, FICOI",
   training: "U.S.-trained",
-  yearsExperience: 12,
   licenses: ["Florida", "Illinois"] as const,
   dentalXp: "Dental XP implant fellowship",
   reviews: "1,000+ five-star Google reviews from his clinical practice",
@@ -166,7 +165,7 @@ export const disclaimer = {
   limits:
     "A review uses the materials you choose to share and cannot account for findings that would only be apparent in person.",
   process:
-    "Reports are drafted with technology, then reviewed and signed off by Dr. Streitz. He does not hand-write every line.",
+    "Reports are reviewed and written by Dr. Streitz.",
   savings:
     "A report may describe what a fair fee looks like. It does not promise a lower price or any specific savings.",
   privacy:
