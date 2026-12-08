@@ -12,7 +12,7 @@ export async function POST(request: Request) {
 
   const parsed = parseTrack(await readJson(request));
   if (typeof parsed === "string") return Response.json({ error: parsed }, { status: 400 });
-  if (!storeConfigured()) return Response.json({ ok: true, stored: false });
+  if (!(await storeConfigured())) return Response.json({ ok: true, stored: false });
 
   try {
     await insertEvent(parsed.page, parsed.event, parsed.detail);

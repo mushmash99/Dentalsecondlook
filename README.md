@@ -29,7 +29,7 @@ npm run dev
 
 Open [http://127.0.0.1:43123](http://127.0.0.1:43123).
 
-Pages render with no environment variables. To save reservations, set `DATABASE_URL` (a Neon connection string) and `ADMIN_PASSWORD` in `.env.local`. See [DEPLOY.md](DEPLOY.md).
+Pages render with no environment variables. To save reservations, apply the local D1 migrations and set `ADMIN_PASSWORD` in `.env.local`. See [DEPLOY.md](DEPLOY.md).
 
 ## Reservations and stats
 
@@ -37,10 +37,10 @@ Pages render with no environment variables. To save reservations, set `DATABASE_
 - The page shows page views, “Get my review” clicks, and completed reservations for `/`, `/implants`, and `/treatment-plan`.
 - **Download CSV** exports every reservation.
 
-A page view is recorded when someone opens the home page or either offer. A CTA click is recorded when they press “Get my review” or choose an offer on the home page. Reservations are the form submissions. Both are stored in Postgres, not in a file on the server.
+A page view is recorded when someone opens the home page or either offer. A CTA click is recorded when they press “Get my review” or choose an offer on the home page. Reservations are the form submissions. Both are stored in Cloudflare D1, not in a file on the server.
 
 ## Deploy
 
-The site is hosted on Cloudflare Workers. Connect the GitHub repository in the Cloudflare dashboard. The exact clicks, the build command, and the Neon secrets are in [DEPLOY.md](DEPLOY.md).
+The site is hosted on Cloudflare Workers. Connect the GitHub repository in the Cloudflare dashboard. The exact clicks, the build command, and the admin password are in [DEPLOY.md](DEPLOY.md).
 
 To add real practice quotes later, edit `src/data/testimonials.ts`. Use a first name and last initial only. The site labels every quote as coming from Dr. Streitz’s former clinical practice, not from this service.

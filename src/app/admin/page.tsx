@@ -26,7 +26,7 @@ async function AdminBody() {
   await connection();
   const signedIn = await hasAdminSession();
   if (!signedIn) return <LoginForm />;
-  if (!storeConfigured()) return <StoreMissing />;
+  if (!(await storeConfigured())) return <StoreMissing />;
 
   let stats: PageStat[];
   let leads: Lead[];
@@ -46,7 +46,7 @@ async function AdminBody() {
           <h1 className="mt-2 text-4xl">Reservations</h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             Page views count a visit. CTA clicks count each press of “Get my review” and each home-page offer card.
-            Reservations count completed forms. They are stored in the connected Postgres database.
+            Reservations count completed forms. They are stored in Cloudflare D1.
           </p>
         </div>
         <div className="flex gap-2">
@@ -125,9 +125,9 @@ function StoreMissing() {
     <div className="max-w-xl border-t border-border pt-8">
       <h1 className="text-3xl">Reservations</h1>
       <p className="mt-4 leading-relaxed text-muted-foreground">
-        No database is connected, so reservations and page counts are not being saved. In the Vercel project, add
-        Neon or Vercel Postgres from the dashboard, then redeploy. The site itself still loads. The form tells
-        visitors it cannot save a reservation until the database is connected.
+        No database is connected, so reservations and page counts are not being saved. The Worker needs the D1
+        binding named DB from wrangler.jsonc. The site itself still loads. The form tells visitors it cannot save a
+        reservation until the database is connected.
       </p>
     </div>
   );
@@ -138,8 +138,8 @@ function StoreError() {
     <div className="max-w-xl border-t border-border pt-8">
       <h1 className="text-3xl">Reservations</h1>
       <p className="mt-4 leading-relaxed text-muted-foreground">
-        The database is configured, but this page could not read it. Check that DATABASE_URL or POSTGRES_URL in the
-        Vercel project is the pooled Neon connection string, then redeploy.
+        The database is configured, but this page could not read it. Apply the SQL migrations in migrations/ to the
+        dentalsecondlook-waitlist D1 database, then reload.
       </p>
     </div>
   );
