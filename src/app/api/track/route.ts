@@ -1,4 +1,4 @@
-import { insertEvent } from "@/lib/db";
+import { insertEvent, storeConfigured } from "@/lib/db";
 import { clientKey, rateLimit, readJson, sameOrigin } from "@/lib/http";
 import { parseTrack } from "@/lib/leads";
 
@@ -12,7 +12,12 @@ export async function POST(request: Request) {
 
   const parsed = parseTrack(await readJson(request));
   if (typeof parsed === "string") return Response.json({ error: parsed }, { status: 400 });
+  if (!storeConfigured()) return Response.json({ ok: true, stored: false });
 
-  insertEvent(parsed.page, parsed.event, parsed.detail);
+  try {
+    await insertEvent(parsed.page, parsed.event, parsed.detail);
+  } catch (error) {
+    console.error(error);
+  }
   return Response.json({ ok: true });
 }

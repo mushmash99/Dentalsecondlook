@@ -4,6 +4,7 @@ import { brand, privacySummary } from "@/config/site";
 export const metadata: Metadata = {
   title: "Privacy",
   description: `What ${brand.name} collects on the reservation form, and when health information would require explicit consent.`,
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
@@ -27,7 +28,7 @@ export default function PrivacyPage() {
           to compare the offers. We do not sell your information.
         </p>
         <p>
-          Reservations are stored on the server that runs this site. The founder can view them and export a
+          Reservations are stored in the database connected to this site. The founder can view them and export a
           spreadsheet. This note describes the demand test. It is not a complete privacy policy for every country.
         </p>
         <p>

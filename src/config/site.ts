@@ -5,7 +5,12 @@
  */
 
 export const brand = {
-  name: "FairPlan Dental",
+  name: "Dental Second Look",
+  /**
+   * Canonical origin. The domain is not purchased yet.
+   * Change this one string when dentalsecondlook.com is connected.
+   */
+  url: "https://dentalsecondlook.com",
   description:
     "Dentist-reviewed written reports on dental treatment plans and quotes for patients in the United States, Canada, the United Kingdom, the European Union, Australia, and New Zealand.",
 } as const;

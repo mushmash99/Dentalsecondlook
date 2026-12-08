@@ -22,11 +22,19 @@ const body = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(brand.url),
   title: {
     default: `${brand.name} · Dentist-reviewed plan reviews`,
     template: `%s · ${brand.name}`,
   },
   description: brand.description,
+  openGraph: {
+    title: brand.name,
+    description: brand.description,
+    url: brand.url,
+    siteName: brand.name,
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

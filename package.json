@@ -1,15 +1,16 @@
 {
-  "name": "fairplan-dental",
+  "name": "dental-second-look",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "NODE_OPTIONS='--experimental-sqlite' next dev --hostname 0.0.0.0 --port 43123",
-    "build": "NODE_OPTIONS='--experimental-sqlite' next build",
-    "start": "NODE_OPTIONS='--experimental-sqlite' next start --hostname 0.0.0.0 --port 43123",
+    "dev": "next dev --hostname 0.0.0.0 --port 43123",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0 --port 43123",
     "lint": "eslint"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@neondatabase/serverless": "^1.2.2",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.87.0",

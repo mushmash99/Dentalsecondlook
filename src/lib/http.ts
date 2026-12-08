@@ -1,15 +1,9 @@
 const hits = new Map<string, number[]>();
 
 export function sameOrigin(request: Request) {
-  const origin = request.headers.get("origin");
-  if (!origin) return true;
-  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
-  if (!host) return false;
-  try {
-    return new URL(origin).host === host;
-  } catch {
-    return false;
-  }
+  const site = request.headers.get("sec-fetch-site");
+  if (!site) return true;
+  return site === "same-origin" || site === "none";
 }
 
 export function clientKey(request: Request) {

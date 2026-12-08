@@ -19,7 +19,6 @@ import {
   formatPrice,
   founder,
   implantDecision,
-  markets,
   offers,
   priceNote,
   turnaround,
@@ -58,7 +57,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
     },
     {
       q: "Do you review plans outside the United States?",
-      a: `Yes. ${brandAudience()} The report is educational worldwide. A clinical second opinion is available only to Florida and Illinois residents.`,
+      a: `Yes. ${disclaimer.audience} The report is educational worldwide. A clinical second opinion is available only to Florida and Illinois residents.`,
     },
     {
       q: "Does a dentist actually review the report?",
@@ -302,6 +301,3 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
   );
 }
 
-function brandAudience() {
-  return `FairPlan Dental is for patients in ${markets}.`;
-}

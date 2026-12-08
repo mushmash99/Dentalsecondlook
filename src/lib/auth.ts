@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 
-export const SESSION_COOKIE = "fp_admin";
+export const SESSION_COOKIE = "dsl_admin";
 const FOURTEEN_DAYS = 60 * 60 * 24 * 14;
 
 function secret() {

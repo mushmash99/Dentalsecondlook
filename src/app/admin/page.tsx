@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { LogoutButton } from "@/app/admin/logout-button";
 import { LoginForm } from "@/app/admin/login-form";
 import { hasAdminSession } from "@/lib/auth";
-import { getPageStats, listLeads, type Lead, type PageStat } from "@/lib/db";
+import { getPageStats, listLeads, storeConfigured, type Lead, type PageStat } from "@/lib/db";
 import { offers, trackedPages, type OfferId } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -26,9 +26,17 @@ async function AdminBody() {
   await io();
   const signedIn = await hasAdminSession();
   if (!signedIn) return <LoginForm />;
+  if (!storeConfigured()) return <StoreMissing />;
 
-  const stats = getPageStats(trackedPages);
-  const leads = listLeads();
+  let stats: PageStat[];
+  let leads: Lead[];
+  try {
+    stats = await getPageStats(trackedPages);
+    leads = await listLeads();
+  } catch (error) {
+    console.error(error);
+    return <StoreError />;
+  }
 
   return (
     <div>
@@ -38,7 +46,7 @@ async function AdminBody() {
           <h1 className="mt-2 text-4xl">Reservations</h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             Page views count a visit. CTA clicks count each press of “Get my review” and each home-page offer card.
-            Reservations count completed forms. Stored in <span className="font-medium">data/fairplan.sqlite</span>.
+            Reservations count completed forms. They are stored in the connected Postgres database.
           </p>
         </div>
         <div className="flex gap-2">
@@ -108,6 +116,31 @@ async function AdminBody() {
           </table>
         </div>
       )}
+    </div>
+  );
+}
+
+function StoreMissing() {
+  return (
+    <div className="max-w-xl border-t border-border pt-8">
+      <h1 className="text-3xl">Reservations</h1>
+      <p className="mt-4 leading-relaxed text-muted-foreground">
+        No database is connected, so reservations and page counts are not being saved. In the Vercel project, add
+        Neon or Vercel Postgres from the dashboard, then redeploy. The site itself still loads. The form tells
+        visitors it cannot save a reservation until the database is connected.
+      </p>
+    </div>
+  );
+}
+
+function StoreError() {
+  return (
+    <div className="max-w-xl border-t border-border pt-8">
+      <h1 className="text-3xl">Reservations</h1>
+      <p className="mt-4 leading-relaxed text-muted-foreground">
+        The database is configured, but this page could not read it. Check that DATABASE_URL or POSTGRES_URL in the
+        Vercel project is the pooled Neon connection string, then redeploy.
+      </p>
     </div>
   );
 }

@@ -1,6 +1,4 @@
-import fs from "node:fs";
-import path from "node:path";
-import { DatabaseSync } from "node:sqlite";
+import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 
 export type Lead = {
   id: number;
@@ -22,87 +20,112 @@ export type PageStat = {
   reservations: number;
 };
 
-type SqlValue = string | number | bigint | null | Uint8Array;
-
-const globalForDb = globalThis as unknown as { __fairplanDb?: DatabaseSync };
-
-function databasePath() {
-  const dir = process.env.DATA_DIR
-    ? path.resolve(process.env.DATA_DIR)
-    : path.join(process.cwd(), "data");
-  fs.mkdirSync(dir, { recursive: true });
-  return path.join(dir, "fairplan.sqlite");
-}
-
-export function getDb() {
-  if (!globalForDb.__fairplanDb) {
-    const db = new DatabaseSync(databasePath());
-    db.exec(`
-      PRAGMA journal_mode = WAL;
-      PRAGMA busy_timeout = 3000;
-      CREATE TABLE IF NOT EXISTS leads (
-        id INTEGER PRIMARY KEY,
-        created_at TEXT NOT NULL,
-        name TEXT NOT NULL,
-        email TEXT NOT NULL,
-        country TEXT NOT NULL,
-        region TEXT NOT NULL DEFAULT '',
-        offer TEXT NOT NULL,
-        quote_amount TEXT NOT NULL,
-        note TEXT NOT NULL DEFAULT '',
-        page TEXT NOT NULL
-      );
-      CREATE TABLE IF NOT EXISTS events (
-        id INTEGER PRIMARY KEY,
-        created_at TEXT NOT NULL,
-        page TEXT NOT NULL,
-        event TEXT NOT NULL,
-        detail TEXT NOT NULL DEFAULT ''
-      );
-    `);
-    globalForDb.__fairplanDb = db;
-  }
-  return globalForDb.__fairplanDb;
-}
-
-function num(value: SqlValue | undefined) {
-  if (typeof value === "bigint") return Number(value);
-  if (typeof value === "number") return value;
-  return 0;
-}
-
-function str(value: SqlValue | undefined) {
-  return value == null ? "" : String(value);
-}
-
-export function insertLead(input: Omit<Lead, "id" | "createdAt">) {
-  const result = getDb()
-    .prepare(
-      `INSERT INTO leads (created_at, name, email, country, region, offer, quote_amount, note, page)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    )
-    .run(
-      new Date().toISOString(),
-      input.name,
-      input.email,
-      input.country,
-      input.region,
-      input.offer,
-      input.quoteAmount,
-      input.note,
-      input.page,
+export class StoreUnavailable extends Error {
+  constructor() {
+    super(
+      "This form is not saving reservations yet. The database has not been connected. Please try again later.",
     );
-  return num(result.lastInsertRowid);
+    this.name = "StoreUnavailable";
+  }
 }
 
-export function listLeads(): Lead[] {
-  const rows = getDb()
-    .prepare(
-      `SELECT id, created_at, name, email, country, region, offer, quote_amount, note, page
-       FROM leads ORDER BY id DESC`,
-    )
-    .all();
+type Sql = NeonQueryFunction<false, false>;
 
+const globalForStore = globalThis as unknown as {
+  __dslSql?: Sql;
+  __dslSchema?: Promise<void>;
+};
+
+/** Neon sets DATABASE_URL. The older Vercel Postgres integration sets POSTGRES_URL. */
+export function databaseUrl() {
+  return process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim() || "";
+}
+
+export function storeConfigured() {
+  return databaseUrl().length > 0;
+}
+
+function sqlClient() {
+  const url = databaseUrl();
+  if (!url) return null;
+  if (!globalForStore.__dslSql) globalForStore.__dslSql = neon(url);
+  return globalForStore.__dslSql;
+}
+
+async function ready() {
+  const sql = sqlClient();
+  if (!sql) throw new StoreUnavailable();
+  if (!globalForStore.__dslSchema) {
+    globalForStore.__dslSchema = (async () => {
+      await sql`
+        CREATE TABLE IF NOT EXISTS leads (
+          id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+          created_at timestamptz NOT NULL DEFAULT now(),
+          name text NOT NULL,
+          email text NOT NULL,
+          country text NOT NULL,
+          region text NOT NULL DEFAULT '',
+          offer text NOT NULL,
+          quote_amount text NOT NULL,
+          note text NOT NULL DEFAULT '',
+          page text NOT NULL
+        )
+      `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS events (
+          id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+          created_at timestamptz NOT NULL DEFAULT now(),
+          page text NOT NULL,
+          event text NOT NULL,
+          detail text NOT NULL DEFAULT ''
+        )
+      `;
+    })().catch((error: unknown) => {
+      globalForStore.__dslSchema = undefined;
+      throw error;
+    });
+  }
+  await globalForStore.__dslSchema;
+  return sql;
+}
+
+function num(value: unknown) {
+  const parsed = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function str(value: unknown) {
+  if (value instanceof Date) return value.toISOString();
+  if (value == null) return "";
+  return String(value);
+}
+
+export async function insertLead(input: Omit<Lead, "id" | "createdAt">) {
+  const sql = await ready();
+  const rows = await sql`
+    INSERT INTO leads (name, email, country, region, offer, quote_amount, note, page)
+    VALUES (
+      ${input.name},
+      ${input.email},
+      ${input.country},
+      ${input.region},
+      ${input.offer},
+      ${input.quoteAmount},
+      ${input.note},
+      ${input.page}
+    )
+    RETURNING id
+  `;
+  return num(rows[0]?.id);
+}
+
+export async function listLeads(): Promise<Lead[]> {
+  const sql = await ready();
+  const rows = await sql`
+    SELECT id, created_at, name, email, country, region, offer, quote_amount, note, page
+    FROM leads
+    ORDER BY id DESC
+  `;
   return rows.map((row) => ({
     id: num(row.id),
     createdAt: str(row.created_at),
@@ -117,17 +140,18 @@ export function listLeads(): Lead[] {
   }));
 }
 
-export function insertEvent(page: string, event: "view" | "cta_click", detail = "") {
-  getDb()
-    .prepare(`INSERT INTO events (created_at, page, event, detail) VALUES (?, ?, ?, ?)`)
-    .run(new Date().toISOString(), page, event, detail);
+export async function insertEvent(page: string, event: "view" | "cta_click", detail = "") {
+  const sql = await ready();
+  await sql`
+    INSERT INTO events (page, event, detail)
+    VALUES (${page}, ${event}, ${detail})
+  `;
 }
 
-export function getPageStats(pages: readonly string[]): PageStat[] {
-  const eventRows = getDb()
-    .prepare(`SELECT page, event, COUNT(*) AS n FROM events GROUP BY page, event`)
-    .all();
-  const leadRows = getDb().prepare(`SELECT page, COUNT(*) AS n FROM leads GROUP BY page`).all();
+export async function getPageStats(pages: readonly string[]): Promise<PageStat[]> {
+  const sql = await ready();
+  const eventRows = await sql`SELECT page, event, COUNT(*) AS n FROM events GROUP BY page, event`;
+  const leadRows = await sql`SELECT page, COUNT(*) AS n FROM leads GROUP BY page`;
 
   const views = new Map<string, number>();
   const clicks = new Map<string, number>();

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Credentials } from "@/components/credentials";
 import { PracticeReviews } from "@/components/practice-reviews";
 import { ProductShot } from "@/components/product-shot";
@@ -6,6 +7,10 @@ import { TrackView } from "@/components/track-view";
 import { TrackedLink } from "@/components/tracked-link";
 import { TrustBar } from "@/components/trust-bar";
 import { disclaimer, formatPrice, markets, offerList, priceNote, turnaround } from "@/config/site";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   const treatment = offerList[1];

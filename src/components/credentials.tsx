@@ -76,7 +76,7 @@ function HeadshotSlot() {
           <p className="text-[0.68rem] font-semibold tracking-[0.16em] text-gold uppercase">Portrait to be added</p>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Reserved for a photograph of Dr. Streitz. The clinicians elsewhere on this site are not him, and they are
-            not FairPlan patients.
+            not Dental Second Look patients.
           </p>
         </figcaption>
       </div>
