@@ -1,4 +1,4 @@
-import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 export type Lead = {
   id: number;
@@ -29,64 +29,46 @@ export class StoreUnavailable extends Error {
   }
 }
 
-type Sql = NeonQueryFunction<false, false>;
-
-const globalForStore = globalThis as unknown as {
-  __dslSql?: Sql;
-  __dslSchema?: Promise<void>;
-};
-
-/** Neon’s pooled URL is DATABASE_URL. POSTGRES_URL is accepted if that is empty. The neon() client uses HTTPS, which Cloudflare Workers can call. */
-export function databaseUrl() {
-  return process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim() || "";
+/** The methods this app uses from the D1 binding. */
+interface WaitlistDatabase {
+  prepare(query: string): WaitlistStatement;
 }
 
-export function storeConfigured() {
-  return databaseUrl().length > 0;
+interface WaitlistStatement {
+  bind(...values: unknown[]): WaitlistStatement;
+  first<T>(columnName?: string): Promise<T | null>;
+  all<T>(): Promise<{ results: T[] }>;
+  run(): Promise<unknown>;
 }
 
-function sqlClient() {
-  const url = databaseUrl();
-  if (!url) return null;
-  if (!globalForStore.__dslSql) globalForStore.__dslSql = neon(url);
-  return globalForStore.__dslSql;
-}
-
-async function ready() {
-  const sql = sqlClient();
-  if (!sql) throw new StoreUnavailable();
-  if (!globalForStore.__dslSchema) {
-    globalForStore.__dslSchema = (async () => {
-      await sql`
-        CREATE TABLE IF NOT EXISTS leads (
-          id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-          created_at timestamptz NOT NULL DEFAULT now(),
-          name text NOT NULL,
-          email text NOT NULL,
-          country text NOT NULL,
-          region text NOT NULL DEFAULT '',
-          offer text NOT NULL,
-          quote_amount text NOT NULL,
-          note text NOT NULL DEFAULT '',
-          page text NOT NULL
-        )
-      `;
-      await sql`
-        CREATE TABLE IF NOT EXISTS events (
-          id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-          created_at timestamptz NOT NULL DEFAULT now(),
-          page text NOT NULL,
-          event text NOT NULL,
-          detail text NOT NULL DEFAULT ''
-        )
-      `;
-    })().catch((error: unknown) => {
-      globalForStore.__dslSchema = undefined;
-      throw error;
-    });
+declare global {
+  interface CloudflareEnv {
+    DB: WaitlistDatabase;
   }
-  await globalForStore.__dslSchema;
-  return sql;
+}
+
+type SqlRow = Record<string, unknown>;
+
+async function database(): Promise<WaitlistDatabase> {
+  let env: CloudflareEnv;
+  try {
+    ({ env } = await getCloudflareContext({ async: true }));
+  } catch {
+    throw new StoreUnavailable();
+  }
+  if (!env.DB) throw new StoreUnavailable();
+  return env.DB;
+}
+
+/** True when the Worker has the D1 binding from wrangler.jsonc. */
+export async function storeConfigured() {
+  try {
+    await database();
+    return true;
+  } catch (error) {
+    if (error instanceof StoreUnavailable) return false;
+    throw error;
+  }
 }
 
 function num(value: unknown) {
@@ -101,32 +83,37 @@ function str(value: unknown) {
 }
 
 export async function insertLead(input: Omit<Lead, "id" | "createdAt">) {
-  const sql = await ready();
-  const rows = await sql`
-    INSERT INTO leads (name, email, country, region, offer, quote_amount, note, page)
-    VALUES (
-      ${input.name},
-      ${input.email},
-      ${input.country},
-      ${input.region},
-      ${input.offer},
-      ${input.quoteAmount},
-      ${input.note},
-      ${input.page}
+  const db = await database();
+  const row = await db
+    .prepare(
+      `INSERT INTO leads (name, email, country, region, offer, quote_amount, note, page)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+       RETURNING id`,
     )
-    RETURNING id
-  `;
-  return num(rows[0]?.id);
+    .bind(
+      input.name,
+      input.email,
+      input.country,
+      input.region,
+      input.offer,
+      input.quoteAmount,
+      input.note,
+      input.page,
+    )
+    .first<{ id: number }>();
+  return num(row?.id);
 }
 
 export async function listLeads(): Promise<Lead[]> {
-  const sql = await ready();
-  const rows = await sql`
-    SELECT id, created_at, name, email, country, region, offer, quote_amount, note, page
-    FROM leads
-    ORDER BY id DESC
-  `;
-  return rows.map((row) => ({
+  const db = await database();
+  const { results } = await db
+    .prepare(
+      `SELECT id, created_at, name, email, country, region, offer, quote_amount, note, page
+       FROM leads
+       ORDER BY id DESC`,
+    )
+    .all<SqlRow>();
+  return results.map((row) => ({
     id: num(row.id),
     createdAt: str(row.created_at),
     name: str(row.name),
@@ -141,29 +128,31 @@ export async function listLeads(): Promise<Lead[]> {
 }
 
 export async function insertEvent(page: string, event: "view" | "cta_click", detail = "") {
-  const sql = await ready();
-  await sql`
-    INSERT INTO events (page, event, detail)
-    VALUES (${page}, ${event}, ${detail})
-  `;
+  const db = await database();
+  await db
+    .prepare(`INSERT INTO events (page, event, detail) VALUES (?, ?, ?)`)
+    .bind(page, event, detail)
+    .run();
 }
 
 export async function getPageStats(pages: readonly string[]): Promise<PageStat[]> {
-  const sql = await ready();
-  const eventRows = await sql`SELECT page, event, COUNT(*) AS n FROM events GROUP BY page, event`;
-  const leadRows = await sql`SELECT page, COUNT(*) AS n FROM leads GROUP BY page`;
+  const db = await database();
+  const eventRows = await db
+    .prepare(`SELECT page, event, COUNT(*) AS n FROM events GROUP BY page, event`)
+    .all<SqlRow>();
+  const leadRows = await db.prepare(`SELECT page, COUNT(*) AS n FROM leads GROUP BY page`).all<SqlRow>();
 
   const views = new Map<string, number>();
   const clicks = new Map<string, number>();
   const reservations = new Map<string, number>();
 
-  for (const row of eventRows) {
+  for (const row of eventRows.results) {
     const page = str(row.page);
     const count = num(row.n);
     if (str(row.event) === "view") views.set(page, count);
     if (str(row.event) === "cta_click") clicks.set(page, count);
   }
-  for (const row of leadRows) {
+  for (const row of leadRows.results) {
     reservations.set(str(row.page), num(row.n));
   }
 

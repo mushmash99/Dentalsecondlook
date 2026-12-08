@@ -5,9 +5,9 @@ export async function GET() {
   if (!(await hasAdminSession())) {
     return Response.json({ error: "Sign in required." }, { status: 401 });
   }
-  if (!storeConfigured()) {
+  if (!(await storeConfigured())) {
     return Response.json(
-      { error: "No database is connected. Add Neon or Vercel Postgres, then try the download again." },
+      { error: "No database is connected. Bind the D1 database and apply its migrations, then try the download again." },
       { status: 503 },
     );
   }
