@@ -6,6 +6,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { PracticeReviews } from "@/components/practice-reviews";
+import { implantReviews, treatmentPlanReviews } from "@/data/reviews";
 import { SampleReport } from "@/components/sample-report";
 import { ReserveForm } from "@/components/reserve-form";
 import { MobileReserveBar, ReviewCta } from "@/components/review-cta";
@@ -114,7 +115,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
             <Headshot size="sm" />
             <div>
               <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">{offer.name}</p>
-              <p className="mt-1.5 text-sm text-foreground">Reviewed by Dr. Dan Streitz, DMD</p>
+              <p className="mt-1.5 text-sm text-foreground">Reviewed by Dr. Dan Streitz, DMD, FAGD, FICOI</p>
             </div>
           </div>
           <h1 className="mt-4 max-w-xl text-[clamp(2.15rem,4.2vw,3.35rem)] leading-[1.06] font-normal tracking-[-0.028em] text-balance">
@@ -263,7 +264,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
           <p className="text-sm font-semibold tracking-[0.16em] text-primary uppercase">From his clinical practice</p>
           <div className="mt-3">
-            <PracticeReviews />
+            <PracticeReviews reviews={implant ? implantReviews : treatmentPlanReviews} />
           </div>
         </div>
       </section>

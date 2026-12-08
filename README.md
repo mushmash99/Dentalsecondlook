@@ -43,4 +43,4 @@ A page view is recorded when someone opens the home page or either offer. A CTA 
 
 The site is hosted on Cloudflare Workers. Connect the GitHub repository in the Cloudflare dashboard. The exact clicks, the build command, and the admin password are in [DEPLOY.md](DEPLOY.md).
 
-To add real practice quotes later, edit `src/data/testimonials.ts`. Use a first name and last initial only. The site labels every quote as coming from Dr. Streitz’s former clinical practice, not from this service.
+Google review cards live in [`src/data/reviews.ts`](src/data/reviews.ts). The words are the patients’ own, including typos.
