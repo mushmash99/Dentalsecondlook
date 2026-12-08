@@ -82,7 +82,7 @@ export function SampleReport({ preview = false }: { preview?: boolean | "phone" 
   }
 
   return (
-    <div id="sample-report">
+    <div id="sample-report" className="min-w-0">
       <p className="text-sm font-semibold tracking-[0.16em] text-primary uppercase">Radiograph review</p>
       <h2 className="mt-3 max-w-3xl text-3xl md:text-4xl">{reportTitle}</h2>
       <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
@@ -126,8 +126,8 @@ export function SampleReport({ preview = false }: { preview?: boolean | "phone" 
         </p>
       </div>
 
-      <div className="mt-5 grid items-start gap-6 lg:grid-cols-5">
-        <div className="lg:col-span-3">
+      <div className="mt-5 grid min-w-0 items-start gap-6 lg:grid-cols-5">
+        <div className="min-w-0 lg:col-span-3">
           <FilmStage
             system={system}
             selection={selection}
@@ -147,7 +147,7 @@ export function SampleReport({ preview = false }: { preview?: boolean | "phone" 
           </p>
         </div>
 
-        <div className="lg:col-span-2">
+        <div className="min-w-0 lg:col-span-2">
           {selectedTooth ? (
             <ToothDetail
               system={system}
@@ -191,7 +191,7 @@ export function SampleReport({ preview = false }: { preview?: boolean | "phone" 
       </div>
 
       {writtenTeeth.length > 0 ? (
-        <div className="mt-8 overflow-x-auto border-y border-border">
+        <div className="mt-8 min-w-0 overflow-x-auto border-y border-border">
           <table className="w-full min-w-[720px] text-left text-sm">
             <caption className="sr-only">Tooth-by-tooth findings that have been written</caption>
             <thead className="border-b border-border text-muted-foreground">
@@ -251,7 +251,13 @@ function FilmStage({
   compact?: boolean;
 }) {
   return (
-    <div className={compact ? "relative" : "overflow-x-auto border border-border bg-zinc-950"}>
+    <div
+      className={
+        compact
+          ? "relative"
+          : "w-full min-w-0 overflow-x-auto overscroll-x-contain border border-border bg-zinc-950"
+      }
+    >
       <div className={compact ? "relative" : "relative min-w-[40rem]"}>
         <Image
           src={sampleReport.radiograph.src}

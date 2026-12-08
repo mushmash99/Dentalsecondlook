@@ -14,7 +14,6 @@ const marks = [
     note: founder.fellowships[1].note,
   },
   { mark: "Dental XP", detail: "Implant fellowship" },
-  { mark: "12 years", detail: "Of clinical practice" },
   { mark: "FL · IL", detail: "Active dental licenses" },
 ];
 
@@ -35,8 +34,7 @@ export function Credentials({ emphasis = false }: { emphasis?: boolean }) {
             : "An independent review from a U.S.-trained dentist who no longer practices clinically."}
         </p>
         <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-          He does not sell treatment and has no chair to fill. Reports are drafted with technology, then reviewed and
-          signed off by him. He does not hand-write every line.
+          He does not sell treatment and has no chair to fill. He reviews and writes every report.
         </p>
         <HeadshotSlot />
       </div>
