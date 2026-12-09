@@ -24,7 +24,7 @@ export const founder = {
   fullName: "Dr. Dan Streitz",
   training: "U.S.-trained",
   dentalXp: "Dental XP implant fellowship",
-  reviews: "1,000+ five-star Google reviews from his clinical practice",
+  reviews: "1,000+ five-star Google reviews",
   character: "Patients consistently praised his honesty and integrity.",
   fellowships: [
     {
@@ -49,6 +49,7 @@ export const licenseLine =
   "I hold an active U.S. dental license, trained in U.S. (American) dental schools.";
 
 export const turnaround = "within 48 hours";
+export const turnaroundLine = "Dentist-reviewed written report within 48 hours.";
 
 export const offers = {
   implants: {
@@ -63,7 +64,7 @@ export const offers = {
     id: "treatment-plan",
     path: "/treatment-plan",
     name: "Treatment Plan Review",
-    price: 19,
+    price: 29,
     navLabel: "Treatment plans",
     scope: "Crowns, root canals, deep cleanings, and other dental plans",
   },
@@ -168,4 +169,4 @@ export const disclaimer = {
 } as const;
 
 export const privacySummary =
-  "On the order page we collect your name, email, country, the review you choose, an optional quote total, notes, and the files you upload after you consent. We count page views and clicks on “Get my review” so we can compare the offers. We do not sell your information.";
+  "On the order page we collect your name, email, country, the review you choose, an optional quote total, notes, and the files you upload after you consent. We count page views and clicks on the review buttons so we can compare the offers. We do not sell your information.";

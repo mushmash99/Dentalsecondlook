@@ -55,7 +55,7 @@ async function AdminBody() {
           <p className="text-sm font-semibold tracking-[0.16em] text-primary uppercase">Demand test</p>
           <h1 className="mt-2 text-4xl">Reservations</h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Page views count a visit. CTA clicks count each press of “Get my review” and each home-page offer card.
+            Page views count a visit. CTA clicks count each press of a review button and each home-page offer card.
             Reservations count completed forms. They are stored in Cloudflare D1.
           </p>
         </div>

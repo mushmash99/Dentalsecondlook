@@ -60,7 +60,6 @@ export function Credentials({ emphasis = false }: { emphasis?: boolean }) {
             <div>
               <p className="leading-snug">{practiceReputation.summary}</p>
               <p className="mt-1 text-sm text-muted-foreground">{practiceReputation.praise}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{practiceReputation.attribution}</p>
             </div>
           </li>
         </ul>

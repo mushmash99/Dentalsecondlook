@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { reviewCaption, type GoogleReview } from "@/data/reviews";
+import { type GoogleReview } from "@/data/reviews";
 import { practiceReputation } from "@/data/testimonials";
 
 const avatarColors = ["#1a73e8", "#188038", "#c5221f", "#9334e6", "#e37400", "#1967d2"];
@@ -11,7 +11,6 @@ export function PracticeReviews({ reviews }: { reviews: readonly GoogleReview[] 
     <div className="min-w-0">
       <h2 className="max-w-2xl text-3xl leading-tight md:text-4xl">{practiceReputation.summary}</h2>
       <p className="mt-4 max-w-2xl text-lg">{practiceReputation.praise}</p>
-      <p className="mt-3 max-w-2xl text-sm text-muted-foreground">{practiceReputation.attribution}</p>
 
       <p className="mt-6 inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 text-foreground">
         <GoogleMark className="size-5" />
@@ -27,7 +26,6 @@ export function PracticeReviews({ reviews }: { reviews: readonly GoogleReview[] 
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{reviewCaption}</p>
     </div>
   );
 }
@@ -46,9 +44,8 @@ function ReviewCard({ review, color }: { review: GoogleReview; color: string }) 
         </span>
         <p className="min-w-0 font-semibold text-foreground">{review.name}</p>
       </div>
-      <div className="mt-3 flex items-center gap-2">
+      <div className="mt-3">
         <Stars className="size-3.5" />
-        <span className="text-sm text-[#5f6368]">{review.year}</span>
       </div>
       <ReviewText text={review.text} />
     </article>
