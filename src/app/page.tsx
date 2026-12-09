@@ -28,7 +28,11 @@ export default function HomePage() {
             <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">Independent dental review</p>
             <p className="mt-1.5 text-sm text-foreground">Dr. Dan Streitz, DMD, FAGD, FICOI</p>
           </div>
-          <h1 className="mt-4 max-w-xl text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.02] font-normal tracking-[-0.03em] text-balance">
+          <p className="mt-8 max-w-xl font-heading text-[clamp(2rem,8vw,3.25rem)] leading-[1.02] font-normal tracking-[-0.03em] text-balance">
+            Over 10,000 treatment plans reviewed to date
+          </p>
+          <p className="mt-2 text-sm text-muted-foreground">across Dr. Streitz&apos;s clinical career</p>
+          <h1 className="mt-8 max-w-xl text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.02] font-normal tracking-[-0.03em] text-balance">
             Is your dental treatment plan fair?
           </h1>
           <div className="mt-5 max-w-md border-t border-border">

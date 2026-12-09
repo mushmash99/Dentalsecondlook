@@ -44,9 +44,8 @@ function ReviewCard({ review, color }: { review: GoogleReview; color: string }) 
         </span>
         <p className="min-w-0 font-semibold text-foreground">{review.name}</p>
       </div>
-      <div className="mt-3 flex items-center gap-2">
+      <div className="mt-3">
         <Stars className="size-3.5" />
-        <span className="text-sm text-[#5f6368]">{review.year}</span>
       </div>
       <ReviewText text={review.text} />
     </article>
