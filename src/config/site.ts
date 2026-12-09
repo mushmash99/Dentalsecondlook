@@ -51,6 +51,13 @@ export const licenseLine =
 export const turnaround = "within 48 hours";
 export const turnaroundLine = "Dentist-reviewed written report within 48 hours.";
 
+/** Temporary demand notice. Set `enabled` to false to remove it. */
+export const delayNotice = {
+  enabled: true,
+  delayMs: 5000,
+  text: "Due to the overwhelming demand of submissions over the past week, your reviews may take up to 72 hours. We apologize for the inconvenience.",
+} as const;
+
 /**
  * Homepage intro video. Leave this false until the files exist.
  * Nothing renders, and the page does not request the files, while it is false.
