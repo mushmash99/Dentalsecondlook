@@ -6,7 +6,7 @@ The brand name, the canonical URL (`https://dentalsecondlook.com`), and both pri
 
 Type is self-hosted in `src/fonts`: Newsreader for headings and Instrument Sans for text, both under the SIL Open Font License (`src/fonts/OFL.txt`).
 
-The sample radiograph report on both offer pages is [`src/data/sample-report.ts`](src/data/sample-report.ts). Tooth findings, the summary, and marker positions are edited there. To use a different X-ray, put the file in `public/radiographs/`, point `radiograph.src` at it, replace the credit, and move the marker coordinates. Leave clinical fields blank until they are real.
+The homepage and offer pages show a public-domain panoramic radiograph as an example of an X-ray a patient can send. The file is `public/radiographs/panoramic-sample-1600.jpg`, with AVIF and WebP variants. Credit: DRosenbach, public domain, via Wikimedia Commons.
 
 ## Offers
 

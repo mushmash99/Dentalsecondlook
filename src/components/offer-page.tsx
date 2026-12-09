@@ -8,12 +8,11 @@ import {
 import { PracticeReviews } from "@/components/practice-reviews";
 import { refundLine } from "@/lib/checkout";
 import { implantReviews, treatmentPlanReviews } from "@/data/reviews";
-import { SampleReport } from "@/components/sample-report";
 import { MobileReserveBar, ReviewCta } from "@/components/review-cta";
 import { TrackView } from "@/components/track-view";
 import { Credentials } from "@/components/credentials";
 import { EmphasizedPrice } from "@/components/emphasized-price";
-import { ProductShot } from "@/components/product-shot";
+import { PanoramicExample } from "@/components/panoramic-example";
 import { ReviewProof } from "@/components/review-proof";
 import { TrustBar } from "@/components/trust-bar";
 import {
@@ -88,10 +87,6 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
       a: disclaimer.savings,
     },
     {
-      q: "What does the sample report show?",
-      a: "The layout of a radiograph review: a panoramic film, Universal or FDI tooth numbers, a note for each tooth, and a short summary. The sample film is a public-domain radiograph. Clinical notes are written for an actual review. They are not filled in on the sample.",
-    },
-    {
       q: "Will you collect my X-rays now?",
       a: "Not on this page. The order page accepts your plan and any X-rays after you consent to the review.",
     },
@@ -111,7 +106,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
     <main id="content">
       <TrackView page={offer.path} />
 
-      <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 pt-8 pb-10 md:grid-cols-12 md:pt-14 md:pb-14">
+      <section className="mx-auto grid max-w-6xl items-start gap-8 px-5 pt-8 pb-10 md:grid-cols-12 md:pt-14 md:pb-14">
         <div className="md:col-span-6">
           <div>
             <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">{offer.name}</p>
@@ -129,7 +124,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
           )}
           <ReviewProof />
           <div className="mt-6 md:hidden">
-            <ProductShot withPhone={implant} />
+            <PanoramicExample />
           </div>
           <div className="mt-6">
             <ReviewCta page={offer.path} href={orderHref} className="h-auto min-h-12 w-full max-w-md min-w-0 whitespace-normal px-7 py-3 text-center text-base">
@@ -148,7 +143,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
           </p>
         </div>
         <div className="hidden md:col-span-6 md:block">
-          <ProductShot withPhone={implant} />
+          <PanoramicExample />
         </div>
       </section>
 
@@ -245,12 +240,6 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
             </ol>
             <p className="mt-4 text-sm text-muted-foreground">{disclaimer.savings}</p>
           </div>
-        </div>
-      </section>
-
-      <section className="border-t border-border">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <SampleReport />
         </div>
       </section>
 
