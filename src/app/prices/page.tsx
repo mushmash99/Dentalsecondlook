@@ -20,7 +20,7 @@ import {
 export const metadata: Metadata = {
   title: "Dental price guide",
   description:
-    "Plain-English notes on common and high-cost dental procedures, from a single implant to a crown, root canal, or denture. Fee ranges are Dr. Streitz’s to add. Prices vary by region and country.",
+    "Plain-English notes on common and high-cost dental procedures, from a single implant to a crown, root canal, or denture. Fee ranges are Dr. Dan Streitz’s to add. Prices vary by region and country.",
   alternates: { canonical: "/prices" },
 };
 
@@ -51,7 +51,7 @@ export default function PriceGuidePage() {
         </h1>
         <p className="mt-8 max-w-2xl text-lg leading-snug">
           Eighteen common and high-cost procedures, in plain English. Each one will carry a low, typical, and high
-          figure in US dollars once Dr. Streitz adds it. Nothing on this page is a guessed number.
+          figure in US dollars once Dr. Dan Streitz adds it. Nothing on this page is a guessed number.
         </p>
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           Fees vary widely by city, country, clinician, and what else the tooth needs. For a U.S. ZIP-code lookup of
@@ -154,7 +154,7 @@ function PriceEntry({ item }: { item: PriceGuideItem }) {
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Not published yet.</p>
         )}
         {filled.length > 0 && filled.length < 3 ? (
-          <p className="mt-3 text-xs text-muted-foreground">Only the figures Dr. Streitz has entered are shown.</p>
+          <p className="mt-3 text-xs text-muted-foreground">Only the figures Dr. Dan Streitz has entered are shown.</p>
         ) : null}
         <ReviewLink
           href={item.review === "implants" ? "/order?offer=implant" : "/order?offer=plan"}

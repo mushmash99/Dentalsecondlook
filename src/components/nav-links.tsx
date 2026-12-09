@@ -8,6 +8,7 @@ import { cn } from "cn";
 
 const links = [
   ...offerList.map((offer) => ({ href: offer.path, label: offer.navLabel })),
+  { href: "/sample", label: "Sample" },
   { href: "/prices", label: "Prices" },
 ];
 

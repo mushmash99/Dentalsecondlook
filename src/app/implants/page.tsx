@@ -6,7 +6,7 @@ const offer = offers.implants;
 
 export const metadata: Metadata = {
   title: offer.name,
-  description: `${offer.name} for ${formatPrice(offer.price)}. ${priceNote} A dentist-reviewed written report on an implant, All-on-4, or full-arch quote, usually ${turnaround}. Reviewed and written by Dan Streitz, DMD, FICOI.`,
+  description: `${offer.name} for ${formatPrice(offer.price)}. ${priceNote} A dentist-reviewed written report on an implant, All-on-4, or full-arch quote, usually ${turnaround}. Reviewed and written by Dr. Dan Streitz, DMD, FICOI.`,
   alternates: { canonical: offer.path },
 };
 

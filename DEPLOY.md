@@ -1,6 +1,6 @@
 # Put Dental Second Look on Cloudflare
 
-Dan hosts this site on his own Cloudflare account. The code lives in the GitHub repository he owns. Cloudflare builds that repository and runs the site on Workers. Reservations, page views, and CTA clicks are saved in the Cloudflare D1 database `dentalsecondlook-waitlist`.
+Dr. Dan Streitz hosts this site on his own Cloudflare account. The code lives in the GitHub repository he owns. Cloudflare builds that repository and runs the site on Workers. Reservations, page views, and CTA clicks are saved in the Cloudflare D1 database `dentalsecondlook-waitlist`.
 
 You do not need to change any code to go live. The worker name in `wrangler.jsonc` is `dental-second-look`. When Cloudflare asks you to name the project, use that same name. If the names differ, the deploy fails.
 

@@ -1,7 +1,7 @@
 /**
  * Sample report. This is the only file to edit for the demo's content.
  *
- * Leave every clinical string empty until Dr. Streitz writes it.
+ * Leave every clinical string empty until Dr. Dan Streitz writes it.
  * Do not guess status, restorations, findings, or urgency from the image.
  *
  * Marker `x` and `y` are percentages of the radiograph, from the top-left.

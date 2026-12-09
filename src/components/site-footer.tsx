@@ -4,7 +4,6 @@ import { brand, disclaimer, founder, markets } from "@/config/site";
 const paragraphs = [
   disclaimer.audience,
   disclaimer.service,
-  disclaimer.clinical,
   disclaimer.limits,
   disclaimer.process,
   disclaimer.savings,
@@ -27,7 +26,8 @@ export function SiteFooter() {
             {founder.fullName}. For patients in {markets}.
           </p>
         </div>
-        <div className="mt-8 max-w-3xl space-y-3 text-sm leading-relaxed text-white/75">
+        <p className="mt-8 max-w-3xl text-sm leading-relaxed text-white">{disclaimer.opinion}</p>
+        <div className="mt-4 max-w-3xl space-y-3 text-sm leading-relaxed text-white/75">
           {paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}

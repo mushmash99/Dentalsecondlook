@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { countryGroups } from "@/config/site";
+import { disclaimer } from "@/config/site";
 import {
   checkoutOffers,
   fileAllowed,
@@ -205,7 +206,7 @@ export function OrderForm({
       <div className="mt-8 space-y-4">
         <label className="flex min-w-0 items-start gap-3 text-sm leading-relaxed">
           <input className="mt-1" type="checkbox" name="healthConsent" required />
-          <span>I consent to Dr. Streitz reviewing the health information I upload for this written second opinion.</span>
+          <span>I consent to Dr. Dan Streitz reviewing the health information I upload for this written second opinion.</span>
         </label>
         <label className="flex min-w-0 items-start gap-3 text-sm leading-relaxed">
           <input className="mt-1" type="checkbox" name="educationalConsent" required />
@@ -216,7 +217,8 @@ export function OrderForm({
         </label>
       </div>
 
-      <p className="mt-6 text-sm leading-relaxed text-muted-foreground">{refundLine}</p>
+      <p className="mt-8 border border-border bg-white p-4 text-sm leading-relaxed">{disclaimer.opinion}</p>
+      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{refundLine}</p>
 
       {error ? (
         <p className="mt-4 text-sm text-destructive" role="alert">

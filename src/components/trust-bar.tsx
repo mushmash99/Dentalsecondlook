@@ -1,7 +1,7 @@
 const items = [
   "DMD · FAGD · FICOI",
   "Dental XP implant fellowship",
-  "Licensed in Florida and Illinois",
+  "U.S. dental license",
 ];
 
 export function TrustBar() {

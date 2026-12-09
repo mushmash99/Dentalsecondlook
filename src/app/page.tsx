@@ -3,6 +3,7 @@ import { Credentials } from "@/components/credentials";
 import { PracticeReviews } from "@/components/practice-reviews";
 import { homeReviews } from "@/data/reviews";
 import { ProductShot } from "@/components/product-shot";
+import { SampleCase } from "@/components/sample-case";
 import { ReviewProof } from "@/components/review-proof";
 import { TrackView } from "@/components/track-view";
 import { TrackedLink } from "@/components/tracked-link";
@@ -65,6 +66,12 @@ export default function HomePage() {
 
       <TrustBar />
 
+      <section className="border-t border-border">
+        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+          <SampleCase preview />
+        </div>
+      </section>
+
       <section className="mx-auto max-w-6xl px-5">
         <div className="grid md:grid-cols-2">
           {offerList.map((offer, index) => (
@@ -118,7 +125,7 @@ export default function HomePage() {
               <p className="font-heading text-sm tracking-[0.14em] text-gold">03</p>
               <h3 className="mt-3 text-2xl font-normal tracking-[-0.03em]">Read the report</h3>
               <p className="mt-3 text-muted-foreground">
-                Reviewed and written by Dr. Streitz, usually {turnaround}.
+                Reviewed and written by Dr. Dan Streitz, usually {turnaround}.
               </p>
             </li>
           </ol>
@@ -149,7 +156,7 @@ export default function HomePage() {
           </div>
           <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
             <p>{disclaimer.service}</p>
-            <p>{disclaimer.clinical}</p>
+            <p>{disclaimer.opinion}</p>
             <p>{disclaimer.savings}</p>
             <p>{disclaimer.privacy}</p>
           </div>

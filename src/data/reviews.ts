@@ -110,4 +110,4 @@ export const treatmentPlanReviews = pick([
   "laurie-s",
 ]);
 
-export const reviewCaption = "Google reviews from Dr. Streitz's clinical practice.";
+export const reviewCaption = "Google reviews from Dr. Dan Streitz's clinical practice.";

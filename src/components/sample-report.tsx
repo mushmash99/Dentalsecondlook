@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import Link from "next/link";
 import { founder } from "@/config/site";
 import {
   fieldIsWritten,
@@ -24,7 +25,7 @@ type Selection =
 
 const filled = sampleReportIsWritten();
 const reportTitle = filled
-  ? `Sample report — findings by Dr. ${founder.fullName}`
+  ? `Sample report, findings by ${founder.name}`
   : "Sample report";
 
 export function SampleReport({ preview = false }: { preview?: boolean | "phone" }) {
@@ -89,7 +90,10 @@ export function SampleReport({ preview = false }: { preview?: boolean | "phone" 
         A panoramic film, tooth numbers you can switch for where you live, and a note for each tooth: status,
         existing restorations, findings, possible findings to discuss with your dentist, treatment options, and how
         soon anything needs attention. The short summary lists key concerns, what can wait, and questions to take
-        back to your own dentist.
+        back to your own dentist.{" "}
+        <Link href="/sample" className="text-foreground underline underline-offset-2">
+          Read the written sample report.
+        </Link>
       </p>
 
       {process.env.NODE_ENV === "development" && !filled ? (
