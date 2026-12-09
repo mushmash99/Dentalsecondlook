@@ -51,6 +51,9 @@ function NavFallback() {
           {offer.navLabel}
         </a>
       ))}
+      <a href="/sample" className="text-sm font-medium text-muted-foreground">
+        Sample
+      </a>
       <a href="/prices" className="text-sm font-medium text-muted-foreground">
         Prices
       </a>

@@ -1,5 +1,5 @@
 import { Headshot } from "@/components/headshot";
-import { founder, practiceNote } from "@/config/site";
+import { founder, licenseLine, practiceNote } from "@/config/site";
 import { practiceReputation } from "@/data/testimonials";
 
 const marks = [
@@ -7,7 +7,6 @@ const marks = [
   {
     mark: "FAGD",
     detail: founder.fellowships[0].expansion,
-    note: founder.fellowships[0].note,
   },
   {
     mark: "FICOI",
@@ -15,7 +14,6 @@ const marks = [
     note: founder.fellowships[1].note,
   },
   { mark: "Dental XP", detail: "Implant fellowship" },
-  { mark: "FL · IL", detail: "Active dental licenses" },
 ];
 
 export function Credentials({ emphasis = false }: { emphasis?: boolean }) {
@@ -33,8 +31,13 @@ export function Credentials({ emphasis = false }: { emphasis?: boolean }) {
         <p className="mt-6 max-w-md leading-relaxed">
           {emphasis
             ? "The implant review is read by a Fellow of the International Congress of Oral Implantologists, with a Dental XP implant fellowship behind it."
-            : "An independent review from a U.S.-trained dentist who no longer practices clinically."}
+            : "An independent written review from Dr. Dan Streitz."}
         </p>
+        <p className="mt-4 max-w-md text-sm leading-relaxed">
+          DMD (Doctor of Dental Medicine). FAGD (Fellow, Academy of General Dentistry). FICOI (Fellow,
+          International Congress of Oral Implantologists).
+        </p>
+        <p className="mt-4 max-w-md text-sm leading-relaxed">{licenseLine}</p>
         <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
           He does not sell treatment and has no chair to fill. He reviews and writes every report.
         </p>

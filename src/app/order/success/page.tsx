@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
+import { disclaimer } from "@/config/site";
 import { markOrderPaid } from "@/lib/orders";
 import { retrieveCheckoutSession } from "@/lib/stripe";
 
@@ -42,8 +43,8 @@ export default async function OrderSuccessPage({
           <h1 className="mt-3 text-4xl font-normal tracking-[-0.03em]">Payment received</h1>
           <p className="mt-4 leading-relaxed">
             {email
-              ? `Payment received. Dr. Streitz will email your written review within 48 hours to ${email}`
-              : "Payment received. Dr. Streitz will email your written review within 48 hours."}
+              ? `Payment received. Dr. Dan Streitz will email your written review within 48 hours to ${email}`
+              : "Payment received. Dr. Dan Streitz will email your written review within 48 hours."}
           </p>
         </>
       ) : (
@@ -54,6 +55,7 @@ export default async function OrderSuccessPage({
           </p>
         </>
       )}
+      <p className="mt-6 border border-border bg-white p-4 text-sm leading-relaxed">{disclaimer.opinion}</p>
       <p className="mt-8">
         <Link href="/" className="text-sm font-semibold text-primary underline-offset-4 hover:underline">
           Back to the site

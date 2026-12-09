@@ -1,7 +1,7 @@
 /**
  * Dental price guide.
  *
- * Fill `low`, `typical`, and `high` with USD amounts when Dr. Streitz supplies them.
+ * Fill `low`, `typical`, and `high` with USD amounts when Dr. Dan Streitz supplies them.
  * Leave them as "" until then. Do not invent numbers.
  * A CDT code is included only when it matches the description. Omit it otherwise.
  */
@@ -37,7 +37,7 @@ export type PriceGuideGroup = {
 
 const emptyPrices: PriceAmounts = { low: "", typical: "", high: "" };
 
-export const priceEstimateLabel = "Dr. Streitz's estimate";
+export const priceEstimateLabel = "Dr. Dan Streitz's estimate";
 
 export const fairHealthUrl = "https://www.fairhealthconsumer.org/";
 
@@ -249,7 +249,7 @@ export const priceGuideFaqs = [
   {
     question: "Why are there no dollar amounts yet?",
     answer:
-      "The low, typical, and high fields are reserved for Dr. Streitz. They stay blank until he enters them. This page does not use outside fee databases or guessed numbers.",
+      "The low, typical, and high fields are reserved for Dr. Dan Streitz. They stay blank until he enters them. This page does not use outside fee databases or guessed numbers.",
   },
   {
     question: "Will these ranges be what I am charged?",
@@ -259,12 +259,12 @@ export const priceGuideFaqs = [
   {
     question: "Do the ranges apply outside the United States?",
     answer:
-      "The figures, once added, will be in US dollars and reflect Dr. Streitz’s own fee guidance. Fees in Canada, the United Kingdom, the European Union, Australia, and New Zealand can differ a great deal. The guide is still a way to see what tends to change a fee.",
+      "The figures, once added, will be in US dollars and reflect Dr. Dan Streitz’s own fee guidance. Fees in Canada, the United Kingdom, the European Union, Australia, and New Zealand can differ a great deal. The guide is still a way to see what tends to change a fee.",
   },
   {
     question: "How is this different from FAIR Health?",
     answer:
-      "FAIR Health publishes U.S. charge estimates by ZIP code from its own dataset. This guide does not copy that data. It will show Dr. Streitz’s own ranges, with a note on what drives each fee, and a link if you want a ZIP-code lookup.",
+      "FAIR Health publishes U.S. charge estimates by ZIP code from its own dataset. This guide does not copy that data. It will show Dr. Dan Streitz’s own ranges, with a note on what drives each fee, and a link if you want a ZIP-code lookup.",
   },
   {
     question: "What if my quote looks high?",

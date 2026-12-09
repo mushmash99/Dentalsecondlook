@@ -19,11 +19,10 @@ export const markets =
   "the United States, Canada, the United Kingdom, the European Union, Australia, and New Zealand";
 
 export const founder = {
-  name: "Dan Streitz",
+  name: "Dr. Dan Streitz",
   credentials: "DMD, FAGD, FICOI",
-  fullName: "Dan Streitz, DMD, FAGD, FICOI",
+  fullName: "Dr. Dan Streitz",
   training: "U.S.-trained",
-  licenses: ["Florida", "Illinois"] as const,
   dentalXp: "Dental XP implant fellowship",
   reviews: "1,000+ five-star Google reviews from his clinical practice",
   character: "Patients consistently praised his honesty and integrity.",
@@ -31,7 +30,6 @@ export const founder = {
     {
       abbr: "FAGD",
       expansion: "Fellow, Academy of General Dentistry",
-      note: "Among the youngest in Illinois to earn it.",
     },
     {
       abbr: "FICOI",
@@ -46,6 +44,9 @@ export const implantDecision = "$15,000–$25,000";
 
 export const practiceNote =
   "Credential marks are set in type. Official organization logos are not used.";
+
+export const licenseLine =
+  "I hold an active U.S. dental license, trained in U.S. (American) dental schools.";
 
 export const turnaround = "within 48 hours";
 
@@ -143,13 +144,6 @@ export function isOfferId(value: string): value is OfferId {
   return value in offers;
 }
 
-/** Clinical second opinion is only possible for Florida and Illinois residents. */
-export function qualifiesForClinicalSecondOpinion(country: string, region: string) {
-  if (country !== "United States") return false;
-  const value = region.trim().toLowerCase().replace(/\./g, "");
-  return value === "florida" || value === "fl" || value === "illinois" || value === "il";
-}
-
 export function formatPrice(amount: number) {
   return `$${new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(amount)}`;
 }
@@ -159,17 +153,17 @@ export const priceNote = "Prices in USD.";
 export const disclaimer = {
   audience: `${brand.name} is for patients in ${markets}.`,
   service:
-    "The report is educational worldwide. It does not establish a dentist–patient relationship, does not diagnose or treat, and does not replace an in-person examination by a licensed dentist.",
-  clinical:
-    "A clinical second opinion is available only to residents of Florida and Illinois, where Dr. Streitz holds an active dental license.",
+    "The report is educational. It does not establish a dentist–patient relationship and does not replace an in-person visit.",
+  opinion:
+    "This review reflects the opinions of Dr. Dan Streitz. It does not qualify as an actual clinical, in-person diagnosis. This constitutes an aid in the diagnosis.",
   limits:
     "A review uses the materials you choose to share and cannot account for findings that would only be apparent in person.",
   process:
-    "Reports are reviewed and written by Dr. Streitz.",
+    "Reports are reviewed and written by Dr. Dan Streitz.",
   savings:
     "A report may describe what a fair fee looks like. It does not promise a lower price or any specific savings.",
   privacy:
-    "We will ask for explicit consent before collecting any health information. This reservation form does not collect health records, photos, or X-rays.",
+    "Health files are collected on the order page only after you give consent.",
   prices: priceNote,
 } as const;
 

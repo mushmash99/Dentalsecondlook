@@ -1,4 +1,4 @@
-const alt = "Dr. Dan Streitz, DMD";
+const alt = "Dr. Dan Streitz";
 
 /** Face-and-shoulders portrait. The 480w file is for the small frame; 800w covers the large one at 2x. */
 export function Headshot({ size = "lg" }: { size?: "sm" | "lg" }) {

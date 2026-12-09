@@ -15,7 +15,7 @@ The sample radiograph report on both offer pages is [`src/data/sample-report.ts`
 | `/implants` | Implant Quote Review | $39 |
 | `/treatment-plan` | Treatment Plan Review | $19 |
 
-Prices are in USD. The report is educational worldwide. A clinical second opinion is available only to Florida and Illinois residents.
+Prices are in USD. The written review is educational and is an aid in the diagnosis. It is not an in-person exam.
 
 ## Run locally
 

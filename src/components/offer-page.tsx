@@ -19,6 +19,7 @@ import {
   disclaimer,
   formatPrice,
   founder,
+  licenseLine,
   implantDecision,
   offers,
   priceNote,
@@ -38,7 +39,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
         "What in the implant, All-on-4, or full-arch plan appears necessary.",
         "What can reasonably wait.",
         "What looks optional.",
-        "What a fair fee looks like for the proposed work, in Dr. Streitz’s professional judgment.",
+        "What a fair fee looks like for the proposed work, in Dr. Dan Streitz's professional judgment.",
         "Questions to raise with your own dentist, including lower-cost alternatives when they exist.",
         "Line items that are unclear and worth confirming before you proceed.",
       ]
@@ -47,7 +48,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
         "What in the plan appears necessary now.",
         "What can reasonably wait.",
         "What looks optional.",
-        "What a fair fee looks like for the proposed work, in Dr. Streitz’s professional judgment.",
+        "What a fair fee looks like for the proposed work, in Dr. Dan Streitz's professional judgment.",
         "Questions to raise with your own dentist, including lower-cost alternatives when they exist.",
         "Items that are unclear and worth confirming before you proceed.",
       ];
@@ -55,15 +56,15 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
   const faqs = [
     {
       q: "Is this a second opinion?",
-      a: `${disclaimer.service} ${disclaimer.clinical} ${disclaimer.limits}`,
+      a: `${disclaimer.service} ${disclaimer.opinion} ${disclaimer.limits}`,
     },
     {
       q: "Do you review plans outside the United States?",
-      a: `Yes. ${disclaimer.audience} The report is educational worldwide. A clinical second opinion is available only to Florida and Illinois residents.`,
+      a: `Yes. ${disclaimer.audience} ${disclaimer.service}`,
     },
     {
       q: "Does a dentist actually review the report?",
-      a: "Yes. Dr. Streitz reviews and writes the report before you receive it.",
+      a: "Yes. Dr. Dan Streitz reviews and writes the report before you receive it.",
     },
     {
       q: "Is there a phone call?",
@@ -101,7 +102,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
     },
     {
       q: "What do the credentials mean?",
-      a: `${founder.fullName} is a ${founder.training} dentist. DMD means Doctor of Dental Medicine. FAGD means ${founder.fellowships[0].expansion}. ${founder.fellowships[0].note} FICOI means ${founder.fellowships[1].expansion}. He also completed a ${founder.dentalXp}. He holds active dental licenses in Florida and Illinois. He no longer practices clinically.`,
+      a: `${founder.name}, DMD (Doctor of Dental Medicine), FAGD (Fellow, Academy of General Dentistry), FICOI (Fellow, International Congress of Oral Implantologists). He also completed a ${founder.dentalXp}. ${licenseLine}`,
     },
   ];
 
@@ -212,7 +213,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
               <p className="font-heading text-sm tracking-[0.14em] text-gold">03</p>
               <h3 className="mt-3 text-2xl font-medium tracking-[-0.035em]">Get a written report</h3>
               <p className="mt-3 text-muted-foreground">
-                Usually {turnaround} after your materials and payment arrive. Dr. Streitz reviews and writes the report.
+                Usually {turnaround} after your materials and payment arrive. Dr. Dan Streitz reviews and writes the report.
               </p>
             </li>
           </ol>
