@@ -93,6 +93,10 @@ If you also want `www.dentalsecondlook.com`, add that as a second custom domain 
 | Name | Required | What it is |
 | --- | --- | --- |
 | `ADMIN_PASSWORD` | Yes, before anyone can open `/admin` | A password of at least 8 characters. It is not stored in the repository. |
+| `STRIPE_SECRET_KEY` | Yes, before checkout can open | The Stripe secret key. It is not stored in the repository. |
+| `STRIPE_WEBHOOK_SECRET` | Yes, before paid orders update from Stripe | The signing secret for the webhook at `/api/stripe/webhook`. |
+
+Uploaded files use the R2 binding `FILES` on the bucket `dental-second-look-uploads`. Orders are rows in the D1 binding `DB`. Apply `migrations/0002_orders.sql` with the other migrations. The order code also creates that table if it is missing.
 
 ## Check it on your own computer
 

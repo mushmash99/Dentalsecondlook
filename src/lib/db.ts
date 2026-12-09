@@ -49,7 +49,7 @@ declare global {
 
 type SqlRow = Record<string, unknown>;
 
-async function database(): Promise<WaitlistDatabase> {
+export async function getDatabase(): Promise<WaitlistDatabase> {
   let env: CloudflareEnv;
   try {
     ({ env } = await getCloudflareContext({ async: true }));
@@ -63,7 +63,7 @@ async function database(): Promise<WaitlistDatabase> {
 /** True when the Worker has the D1 binding from wrangler.jsonc. */
 export async function storeConfigured() {
   try {
-    await database();
+    await getDatabase();
     return true;
   } catch (error) {
     if (error instanceof StoreUnavailable) return false;
@@ -83,7 +83,7 @@ function str(value: unknown) {
 }
 
 export async function insertLead(input: Omit<Lead, "id" | "createdAt">) {
-  const db = await database();
+  const db = await getDatabase();
   const row = await db
     .prepare(
       `INSERT INTO leads (name, email, country, region, offer, quote_amount, note, page)
@@ -105,7 +105,7 @@ export async function insertLead(input: Omit<Lead, "id" | "createdAt">) {
 }
 
 export async function listLeads(): Promise<Lead[]> {
-  const db = await database();
+  const db = await getDatabase();
   const { results } = await db
     .prepare(
       `SELECT id, created_at, name, email, country, region, offer, quote_amount, note, page
@@ -128,7 +128,7 @@ export async function listLeads(): Promise<Lead[]> {
 }
 
 export async function insertEvent(page: string, event: "view" | "cta_click", detail = "") {
-  const db = await database();
+  const db = await getDatabase();
   await db
     .prepare(`INSERT INTO events (page, event, detail) VALUES (?, ?, ?)`)
     .bind(page, event, detail)
@@ -136,7 +136,7 @@ export async function insertEvent(page: string, event: "view" | "cta_click", det
 }
 
 export async function getPageStats(pages: readonly string[]): Promise<PageStat[]> {
-  const db = await database();
+  const db = await getDatabase();
   const eventRows = await db
     .prepare(`SELECT page, event, COUNT(*) AS n FROM events GROUP BY page, event`)
     .all<SqlRow>();

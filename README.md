@@ -1,8 +1,8 @@
 # Dental Second Look
 
-A small marketing site to test demand for an asynchronous, dentist-reviewed treatment-plan service. Visitors can compare two offers and reserve a spot. The site does not take payment or health records.
+A small site for an asynchronous, dentist-reviewed treatment-plan service. Visitors compare two offers, upload a plan, and pay for a written review.
 
-The brand name, the canonical URL (`https://dentalsecondlook.com`), and both prices live in [`src/config/site.ts`](src/config/site.ts). Change `brand.url` when the domain is connected. Review quotes, when Dr. Streitz supplies them, go in [`src/data/testimonials.ts`](src/data/testimonials.ts). Leave those slots blank until the words are real.
+The brand name, the canonical URL (`https://dentalsecondlook.com`), and both prices live in [`src/config/site.ts`](src/config/site.ts). Change `brand.url` when the domain is connected. Google review cards live in [`src/data/reviews.ts`](src/data/reviews.ts).
 
 Type is self-hosted in `src/fonts`: Newsreader for headings and Instrument Sans for text, both under the SIL Open Font License (`src/fonts/OFL.txt`).
 

@@ -6,3 +6,6 @@
 
 /photos/*
   Cache-Control: public,max-age=86400
+
+/*.avif
+  Content-Type: image/avif

@@ -6,13 +6,12 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { PracticeReviews } from "@/components/practice-reviews";
+import { refundLine } from "@/lib/checkout";
 import { implantReviews, treatmentPlanReviews } from "@/data/reviews";
 import { SampleReport } from "@/components/sample-report";
-import { ReserveForm } from "@/components/reserve-form";
 import { MobileReserveBar, ReviewCta } from "@/components/review-cta";
 import { TrackView } from "@/components/track-view";
 import { Credentials } from "@/components/credentials";
-import { Headshot } from "@/components/headshot";
 import { ProductShot } from "@/components/product-shot";
 import { ReviewProof } from "@/components/review-proof";
 import { TrustBar } from "@/components/trust-bar";
@@ -31,6 +30,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
   const offer = offers[offerId];
   const price = formatPrice(offer.price);
   const implant = offerId === "implants";
+  const orderHref = implant ? "/order?offer=implant" : "/order?offer=plan";
 
   const reportItems = implant
     ? [
@@ -71,7 +71,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
     },
     {
       q: "When do I pay, and in what currency?",
-      a: `The fee is ${price}. ${priceNote} You pay when a spot is open and you choose to send your plan. This page only reserves a spot. Your own quote can be in any currency.`,
+      a: `The fee is ${price}. ${priceNote} You pay on the order page when you upload your plan. Your own quote can be in any currency. ${refundLine}`,
     },
     {
       q: "How fast is the report?",
@@ -91,7 +91,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
     },
     {
       q: "Will you collect my X-rays now?",
-      a: "No. This form does not take photos, X-rays, or health records. We will ask for explicit consent before any health information is collected.",
+      a: "Not on this page. The order page accepts your plan and any X-rays after you consent to the review.",
     },
     {
       q: "Who is this for?",
@@ -111,12 +111,9 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
 
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 pt-8 pb-10 md:grid-cols-12 md:pt-14 md:pb-14">
         <div className="md:col-span-6">
-          <div className="flex items-center gap-4">
-            <Headshot size="sm" />
-            <div>
-              <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">{offer.name}</p>
-              <p className="mt-1.5 text-sm text-foreground">Reviewed by Dr. Dan Streitz, DMD, FAGD, FICOI</p>
-            </div>
+          <div>
+            <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">{offer.name}</p>
+            <p className="mt-1.5 text-sm text-foreground">Reviewed by Dr. Dan Streitz, DMD, FAGD, FICOI</p>
           </div>
           <h1 className="mt-4 max-w-xl text-[clamp(2.15rem,4.2vw,3.35rem)] leading-[1.06] font-normal tracking-[-0.028em] text-balance">
             {implant
@@ -133,7 +130,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
             <ProductShot withPhone={implant} />
           </div>
           <div className="mt-6">
-            <ReviewCta page={offer.path} className="h-12 px-7 text-base">
+            <ReviewCta page={offer.path} href={orderHref} className="h-12 px-7 text-base">
               {implant ? "Review my implant quote" : "Get my review"}
             </ReviewCta>
           </div>
@@ -208,7 +205,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
               <p className="font-heading text-sm tracking-[0.14em] text-gold">02</p>
               <h3 className="mt-3 text-2xl font-medium tracking-[-0.035em]">Pay {price}</h3>
               <p className="mt-3 text-muted-foreground">
-                {priceNote} You pay when a spot is open and you choose to go ahead.
+                {priceNote} You pay on the order page when you send your plan.
               </p>
             </li>
             <li className="border-t border-border pt-5">
@@ -220,7 +217,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
             </li>
           </ol>
           <p className="mt-10 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Spots are opening soon. The form on this page reserves one. We email you when you can send a plan and pay.
+            Upload the plan on the order page, then pay. {refundLine}
           </p>
         </div>
       </section>
@@ -292,14 +289,9 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
         </div>
       </section>
 
-      <section id="reserve" className="border-t border-border">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <ReserveForm offerId={offerId} page={offer.path} />
-        </div>
-      </section>
-
       <MobileReserveBar
         page={offer.path}
+        href={orderHref}
         price={price}
         label={implant ? "Review my implant quote" : "Get my review"}
         note="Dentist-reviewed · typically within 48 hours"

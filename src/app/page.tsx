@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Credentials } from "@/components/credentials";
-import { Headshot } from "@/components/headshot";
 import { PracticeReviews } from "@/components/practice-reviews";
 import { homeReviews } from "@/data/reviews";
 import { ProductShot } from "@/components/product-shot";
@@ -24,12 +23,9 @@ export default function HomePage() {
 
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 pt-8 pb-12 md:grid-cols-12 md:gap-10 md:pt-14 md:pb-16">
         <div className="md:col-span-6">
-          <div className="flex items-center gap-4">
-            <Headshot size="sm" />
-            <div>
-              <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">Independent dental review</p>
-              <p className="mt-1.5 text-sm text-foreground">Dr. Dan Streitz, DMD, FAGD, FICOI</p>
-            </div>
+          <div>
+            <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">Independent dental review</p>
+            <p className="mt-1.5 text-sm text-foreground">Dr. Dan Streitz, DMD, FAGD, FICOI</p>
           </div>
           <h1 className="mt-4 max-w-xl text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.02] font-normal tracking-[-0.03em] text-balance">
             Is your dental treatment plan fair?
@@ -44,17 +40,15 @@ export default function HomePage() {
           </div>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <TrackedLink
-              href={treatment.path}
+              href="/order"
               page="/"
-              detail={treatment.path}
               className="inline-flex h-12 items-center justify-center bg-primary px-6 text-sm font-medium text-primary-foreground"
             >
               Get my review
             </TrackedLink>
             <TrackedLink
-              href={implants.path}
+              href="/order?offer=implant"
               page="/"
-              detail={implants.path}
               className="inline-flex h-12 items-center justify-center border border-foreground px-6 text-sm font-medium"
             >
               Review my implant quote
@@ -117,7 +111,7 @@ export default function HomePage() {
               <p className="font-heading text-sm tracking-[0.14em] text-gold">02</p>
               <h3 className="mt-3 text-2xl font-normal tracking-[-0.03em]">Pay the fee</h3>
               <p className="mt-3 text-muted-foreground">
-                {formatPrice(treatment.price)} or {formatPrice(implants.price)}, in US dollars, once a spot is open.
+                {formatPrice(treatment.price)} or {formatPrice(implants.price)}, in US dollars, when you send your plan.
               </p>
             </li>
             <li className="border-t border-border pt-5">
@@ -129,7 +123,7 @@ export default function HomePage() {
             </li>
           </ol>
           <p className="mt-8 max-w-2xl text-sm text-muted-foreground">
-            You can reserve a spot now. Reviews open soon. For patients in {markets}.
+            Send your plan and pay when you are ready. For patients in {markets}.
           </p>
         </div>
       </section>
