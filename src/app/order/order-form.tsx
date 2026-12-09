@@ -113,7 +113,9 @@ export function OrderForm({
                   required
                 />
                 <span className="block text-sm font-semibold">{item.label}</span>
-                <span className="mt-1 block font-heading text-3xl">{item.priceLabel}</span>
+                <span className="mt-2 block font-heading text-4xl leading-none font-semibold tracking-[-0.03em] text-gold tabular-nums">
+                  {item.priceLabel}
+                </span>
                 <span className="mt-1 block text-sm text-muted-foreground">{item.productName}</span>
               </label>
             );

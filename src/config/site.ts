@@ -51,6 +51,31 @@ export const licenseLine =
 export const turnaround = "within 48 hours";
 export const turnaroundLine = "Dentist-reviewed written report within 48 hours.";
 
+/**
+ * Homepage intro video. Leave this false until the files exist.
+ * Nothing renders, and the page does not request the files, while it is false.
+ *
+ * Required once enabled:
+ *   public/video/intro.mp4
+ *   public/video/intro-poster.jpg
+ * Optional — set the matching field to the path, or leave it null:
+ *   public/video/intro.webm
+ *   public/video/intro.vtt
+ */
+export const INTRO_VIDEO_ENABLED = false;
+
+export const introVideo: {
+  mp4: string;
+  webm: string | null;
+  poster: string;
+  captions: string | null;
+} = {
+  mp4: "/video/intro.mp4",
+  webm: null,
+  poster: "/video/intro-poster.jpg",
+  captions: null,
+};
+
 export const offers = {
   implants: {
     id: "implants",

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "cn";
+import { EmphasizedPrice } from "@/components/emphasized-price";
 import { buttonVariants } from "@/components/ui/button";
 import type { TrackedPage } from "@/config/site";
 
@@ -41,13 +42,13 @@ export function MobileReserveBar({
   href,
   price,
   note,
-  label = "Review my full treatment plan, $29",
+  action = "Review my full treatment plan,",
 }: {
   page: TrackedPage;
   href: string;
   price: string;
   note: string;
-  label?: string;
+  action?: string;
 }) {
   const [visible, setVisible] = useState(false);
 
@@ -64,11 +65,13 @@ export function MobileReserveBar({
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 p-3 backdrop-blur md:hidden">
       <div className="mx-auto flex max-w-6xl flex-col gap-3">
         <div className="min-w-0">
-          <p className="font-heading text-2xl leading-none tabular-nums">{price}</p>
+          <EmphasizedPrice amount={price} className="text-[1.75rem]" />
           <p className="mt-1 text-xs text-muted-foreground">{note}</p>
         </div>
-        <ReviewCta page={page} href={href} className="h-auto min-h-11 w-full whitespace-normal px-4 py-2 text-center text-sm">
-          {label}
+        <ReviewCta page={page} href={href} className="h-auto min-h-11 w-full min-w-0 whitespace-normal px-4 py-2 text-center text-sm">
+          <span className="min-w-0 text-balance">
+            {action} <EmphasizedPrice amount={price} onPrimary className="text-lg" />
+          </span>
         </ReviewCta>
       </div>
     </div>

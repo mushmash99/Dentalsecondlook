@@ -12,6 +12,7 @@ import { SampleReport } from "@/components/sample-report";
 import { MobileReserveBar, ReviewCta } from "@/components/review-cta";
 import { TrackView } from "@/components/track-view";
 import { Credentials } from "@/components/credentials";
+import { EmphasizedPrice } from "@/components/emphasized-price";
 import { ProductShot } from "@/components/product-shot";
 import { ReviewProof } from "@/components/review-proof";
 import { TrustBar } from "@/components/trust-bar";
@@ -131,10 +132,11 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
             <ProductShot withPhone={implant} />
           </div>
           <div className="mt-6">
-            <ReviewCta page={offer.path} href={orderHref} className="h-auto min-h-12 w-full whitespace-normal px-7 py-3 text-center text-base sm:w-auto">
-              {implant
-                ? `Review my implant plan only, ${price}`
-                : `Review my full treatment plan, ${price}`}
+            <ReviewCta page={offer.path} href={orderHref} className="h-auto min-h-12 w-full max-w-md min-w-0 whitespace-normal px-7 py-3 text-center text-base">
+              <span className="min-w-0 text-balance">
+                {implant ? "Review my implant plan only, " : "Review my full treatment plan, "}
+                <EmphasizedPrice amount={price} onPrimary className="text-[1.35rem]" />
+              </span>
             </ReviewCta>
           </div>
           <p className="mt-3 text-sm text-muted-foreground">{turnaroundLine}</p>
@@ -291,7 +293,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
         page={offer.path}
         href={orderHref}
         price={price}
-        label={implant ? `Review my implant plan only, ${price}` : `Review my full treatment plan, ${price}`}
+        action={implant ? "Review my implant plan only," : "Review my full treatment plan,"}
         note={turnaroundLine}
       />
     </main>
