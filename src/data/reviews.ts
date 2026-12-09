@@ -5,7 +5,7 @@ export type GoogleReview = {
   text: string;
 };
 
-/** Google reviews from Dr. Streitz's clinical practice. Typos are intentional. Practice names are replaced with [the practice]. */
+/** Google reviews. Typos are intentional. Practice names are replaced with [the practice]. */
 export const googleReviews = [
   {
     id: "donna-h",
@@ -110,4 +110,3 @@ export const treatmentPlanReviews = pick([
   "laurie-s",
 ]);
 
-export const reviewCaption = "Google reviews from Dr. Dan Streitz's clinical practice.";

@@ -8,7 +8,7 @@ import { ReviewProof } from "@/components/review-proof";
 import { TrackView } from "@/components/track-view";
 import { TrackedLink } from "@/components/tracked-link";
 import { TrustBar } from "@/components/trust-bar";
-import { disclaimer, formatPrice, markets, offerList, priceNote, turnaround } from "@/config/site";
+import { disclaimer, formatPrice, offerList, turnaroundLine } from "@/config/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -31,33 +31,42 @@ export default function HomePage() {
           <h1 className="mt-4 max-w-xl text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.02] font-normal tracking-[-0.03em] text-balance">
             Is your dental treatment plan fair?
           </h1>
-          <p className="mt-4 max-w-lg text-lg leading-snug">
-            An independent dentist reviews it for {formatPrice(treatment.price)}. An implant quote, for{" "}
-            {formatPrice(implants.price)}.
-          </p>
+          <div className="mt-5 max-w-md border-t border-border">
+            <p className="border-b border-border py-3 text-base">
+              Full treatment plan review: {formatPrice(treatment.price)}
+            </p>
+            <p className="border-b border-border py-3 text-base">
+              Implant treatment review only: {formatPrice(implants.price)}
+            </p>
+          </div>
+          <figure className="mt-6 max-w-xl border-l-2 border-gold pl-5">
+            <blockquote className="font-heading text-2xl leading-snug font-normal tracking-[-0.03em] md:text-[1.7rem]">
+              “I have nothing to sell you except my honest opinion on your treatment plan. No upsells, no procedures
+              to book, no kickbacks, no bias.”
+            </blockquote>
+            <figcaption className="mt-3 text-sm text-muted-foreground">Dr. Dan Streitz</figcaption>
+          </figure>
           <ReviewProof />
           <div className="mt-6 md:hidden">
             <ProductShot />
           </div>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <TrackedLink
-              href="/order"
+              href="/order?offer=plan"
               page="/"
-              className="inline-flex h-12 items-center justify-center bg-primary px-6 text-sm font-medium text-primary-foreground"
+              className="inline-flex h-auto min-h-12 w-full items-center justify-center whitespace-normal bg-primary px-6 py-3 text-center text-sm font-medium text-primary-foreground sm:w-auto"
             >
-              Get my review
+              Review my full treatment plan, {formatPrice(treatment.price)}
             </TrackedLink>
             <TrackedLink
               href="/order?offer=implant"
               page="/"
-              className="inline-flex h-12 items-center justify-center border border-foreground px-6 text-sm font-medium"
+              className="inline-flex h-auto min-h-12 w-full items-center justify-center whitespace-normal border border-foreground px-6 py-3 text-center text-sm font-medium sm:w-auto"
             >
-              Review my implant quote
+              Review my implant plan only, {formatPrice(implants.price)}
             </TrackedLink>
           </div>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Dentist-reviewed written report · typically within 48 hours. {priceNote}
-          </p>
+          <p className="mt-3 text-sm text-muted-foreground">{turnaroundLine}</p>
         </div>
         <div className="hidden md:col-span-6 md:block">
           <ProductShot />
@@ -87,9 +96,7 @@ export default function HomePage() {
               <p className="mt-8 font-heading text-6xl font-normal tracking-[-0.03em] tabular-nums">
                 {formatPrice(offer.price)}
               </p>
-              <p className="mt-5 max-w-sm leading-snug text-muted-foreground">
-                Dentist-reviewed written report, usually {turnaround}. No phone call.
-              </p>
+              <p className="mt-5 max-w-sm leading-snug text-muted-foreground">{turnaroundLine} No phone call.</p>
               <p className="mt-10 text-sm font-medium tracking-[-0.01em]">Read the offer</p>
             </TrackedLink>
           ))}
@@ -102,45 +109,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-border">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">How it works</p>
-          <h2 className="mt-4 max-w-2xl text-3xl font-normal tracking-[-0.03em] md:text-4xl">
-            Asynchronous, on purpose.
-          </h2>
-          <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-12">
-            <li className="border-t border-border pt-5">
-              <p className="font-heading text-sm tracking-[0.14em] text-gold">01</p>
-              <h3 className="mt-3 text-2xl font-normal tracking-[-0.03em]">Upload the plan</h3>
-              <p className="mt-3 text-muted-foreground">The treatment plan and the quote you were given.</p>
-            </li>
-            <li className="border-t border-border pt-5">
-              <p className="font-heading text-sm tracking-[0.14em] text-gold">02</p>
-              <h3 className="mt-3 text-2xl font-normal tracking-[-0.03em]">Pay the fee</h3>
-              <p className="mt-3 text-muted-foreground">
-                {formatPrice(treatment.price)} or {formatPrice(implants.price)}, in US dollars, when you send your plan.
-              </p>
-            </li>
-            <li className="border-t border-border pt-5">
-              <p className="font-heading text-sm tracking-[0.14em] text-gold">03</p>
-              <h3 className="mt-3 text-2xl font-normal tracking-[-0.03em]">Read the report</h3>
-              <p className="mt-3 text-muted-foreground">
-                Reviewed and written by Dr. Dan Streitz, usually {turnaround}.
-              </p>
-            </li>
-          </ol>
-          <p className="mt-8 max-w-2xl text-sm text-muted-foreground">
-            Send your plan and pay when you are ready. For patients in {markets}.
-          </p>
-        </div>
-      </section>
-
       <section className="border-t border-border bg-white">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">From his clinical practice</p>
-          <div className="mt-3">
-            <PracticeReviews reviews={homeReviews} />
-          </div>
+          <PracticeReviews reviews={homeReviews} />
         </div>
       </section>
 

@@ -23,7 +23,7 @@ import {
   implantDecision,
   offers,
   priceNote,
-  turnaround,
+  turnaroundLine,
   type OfferId,
 } from "@/config/site";
 
@@ -68,7 +68,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
     },
     {
       q: "Is there a phone call?",
-      a: "No. The review is written and asynchronous. You send the plan, pay the fee, and receive a report.",
+      a: "No. You send the plan, pay the fee, and receive a written report.",
     },
     {
       q: "When do I pay, and in what currency?",
@@ -76,7 +76,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
     },
     {
       q: "How fast is the report?",
-      a: `Usually ${turnaround} after your plan and payment are received.`,
+      a: turnaroundLine,
     },
     {
       q: "What if the quote is fair?",
@@ -131,13 +131,13 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
             <ProductShot withPhone={implant} />
           </div>
           <div className="mt-6">
-            <ReviewCta page={offer.path} href={orderHref} className="h-12 px-7 text-base">
-              {implant ? "Review my implant quote" : "Get my review"}
+            <ReviewCta page={offer.path} href={orderHref} className="h-auto min-h-12 w-full whitespace-normal px-7 py-3 text-center text-base sm:w-auto">
+              {implant
+                ? `Review my implant plan only, ${price}`
+                : `Review my full treatment plan, ${price}`}
             </ReviewCta>
           </div>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Dentist-reviewed written report · typically within 48 hours.
-          </p>
+          <p className="mt-3 text-sm text-muted-foreground">{turnaroundLine}</p>
           <p className="mt-1 text-xs text-muted-foreground">
             {priceNote}{" "}
             <Link href="/prices" className="text-foreground underline decoration-gold underline-offset-4">
@@ -213,7 +213,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
               <p className="font-heading text-sm tracking-[0.14em] text-gold">03</p>
               <h3 className="mt-3 text-2xl font-medium tracking-[-0.035em]">Get a written report</h3>
               <p className="mt-3 text-muted-foreground">
-                Usually {turnaround} after your materials and payment arrive. Dr. Dan Streitz reviews and writes the report.
+                {turnaroundLine} Dr. Dan Streitz reviews and writes the report.
               </p>
             </li>
           </ol>
@@ -260,10 +260,7 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
 
       <section className="border-t border-border">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <p className="text-sm font-semibold tracking-[0.16em] text-primary uppercase">From his clinical practice</p>
-          <div className="mt-3">
-            <PracticeReviews reviews={implant ? implantReviews : treatmentPlanReviews} />
-          </div>
+          <PracticeReviews reviews={implant ? implantReviews : treatmentPlanReviews} />
         </div>
       </section>
 
@@ -294,8 +291,8 @@ export function OfferPage({ offerId }: { offerId: OfferId }) {
         page={offer.path}
         href={orderHref}
         price={price}
-        label={implant ? "Review my implant quote" : "Get my review"}
-        note="Dentist-reviewed · typically within 48 hours"
+        label={implant ? `Review my implant plan only, ${price}` : `Review my full treatment plan, ${price}`}
+        note={turnaroundLine}
       />
     </main>
   );

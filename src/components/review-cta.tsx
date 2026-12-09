@@ -41,7 +41,7 @@ export function MobileReserveBar({
   href,
   price,
   note,
-  label = "Get my review",
+  label = "Review my full treatment plan, $29",
 }: {
   page: TrackedPage;
   href: string;
@@ -62,12 +62,12 @@ export function MobileReserveBar({
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 p-3 backdrop-blur md:hidden">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
-        <div>
+      <div className="mx-auto flex max-w-6xl flex-col gap-3">
+        <div className="min-w-0">
           <p className="font-heading text-2xl leading-none tabular-nums">{price}</p>
           <p className="mt-1 text-xs text-muted-foreground">{note}</p>
         </div>
-        <ReviewCta page={page} href={href} className="h-11 px-4 text-sm">
+        <ReviewCta page={page} href={href} className="h-auto min-h-11 w-full whitespace-normal px-4 py-2 text-center text-sm">
           {label}
         </ReviewCta>
       </div>

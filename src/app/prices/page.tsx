@@ -160,21 +160,31 @@ function PriceEntry({ item }: { item: PriceGuideItem }) {
           href={item.review === "implants" ? "/order?offer=implant" : "/order?offer=plan"}
           name={offer.name}
           price={offer.price}
+          implant={item.review === "implants"}
         />
       </div>
     </article>
   );
 }
 
-function ReviewLink({ href, name, price }: { href: string; name: string; price: number }) {
+function ReviewLink({
+  href,
+  name,
+  price,
+  implant,
+}: {
+  href: string;
+  name: string;
+  price: number;
+  implant: boolean;
+}) {
+  const label = implant ? "Review my implant plan only" : "Review my full treatment plan";
   return (
     <p className="mt-6">
       <Link href={href} className="text-sm font-semibold text-primary underline-offset-4 hover:underline">
-        Got a quote that looks off? Get it reviewed
+        {label}, {formatPrice(price)}
       </Link>
-      <span className="mt-1 block text-xs text-muted-foreground">
-        {name}, {formatPrice(price)}
-      </span>
+      <span className="mt-1 block text-xs text-muted-foreground">{name}</span>
     </p>
   );
 }

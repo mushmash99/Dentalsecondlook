@@ -1,16 +1,16 @@
 export const checkoutOffers = {
   plan: {
     id: "plan",
-    amountCents: 1900,
+    amountCents: 2900,
     productName: "Treatment Plan Second Opinion",
-    label: "Treatment plan review",
-    priceLabel: "$19",
+    label: "Full treatment plan review",
+    priceLabel: "$29",
   },
   implant: {
     id: "implant",
     amountCents: 3900,
     productName: "Implant Quote Second Opinion",
-    label: "Implant quote review",
+    label: "Implant treatment review only",
     priceLabel: "$39",
   },
 } as const;

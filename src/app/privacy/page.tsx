@@ -24,7 +24,7 @@ export default function PrivacyPage() {
           quote, X-rays, scans, or photos. You can reply to the review email and ask us to delete the order and files.
         </p>
         <p>
-          We count page views and clicks on “Get my review” for the home page and the two offers. We use those counts
+          We count page views and clicks on the review buttons for the home page and the two offers. We use those counts
           to compare the offers. We do not sell your information.
         </p>
         <p>
