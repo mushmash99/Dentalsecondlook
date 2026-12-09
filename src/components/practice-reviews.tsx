@@ -1,11 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import {
-  googleReviewsUrl,
-  reviewCaption,
-  type GoogleReview,
-} from "@/data/reviews";
+import { reviewCaption, type GoogleReview } from "@/data/reviews";
 import { practiceReputation } from "@/data/testimonials";
 
 const avatarColors = ["#1a73e8", "#188038", "#c5221f", "#9334e6", "#e37400", "#1967d2"];
@@ -17,18 +13,12 @@ export function PracticeReviews({ reviews }: { reviews: readonly GoogleReview[] 
       <p className="mt-4 max-w-2xl text-lg">{practiceReputation.praise}</p>
       <p className="mt-3 max-w-2xl text-sm text-muted-foreground">{practiceReputation.attribution}</p>
 
-      <a
-        href={googleReviewsUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="4.9 out of 5, from 796 Google reviews"
-        className="mt-6 inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 text-foreground"
-      >
+      <p className="mt-6 inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 text-foreground">
         <GoogleMark className="size-5" />
         <span className="text-lg font-semibold tracking-[-0.02em]">4.9</span>
         <Stars className="size-4" />
         <span className="text-sm text-muted-foreground">796 Google reviews</span>
-      </a>
+      </p>
 
       <ul className="mt-8 grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {reviews.map((review, index) => (

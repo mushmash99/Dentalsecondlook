@@ -156,7 +156,11 @@ function PriceEntry({ item }: { item: PriceGuideItem }) {
         {filled.length > 0 && filled.length < 3 ? (
           <p className="mt-3 text-xs text-muted-foreground">Only the figures Dr. Streitz has entered are shown.</p>
         ) : null}
-        <ReviewLink href={`${offer.path}#reserve`} name={offer.name} price={offer.price} />
+        <ReviewLink
+          href={item.review === "implants" ? "/order?offer=implant" : "/order?offer=plan"}
+          name={offer.name}
+          price={offer.price}
+        />
       </div>
     </article>
   );

@@ -5,7 +5,7 @@ export type GoogleReview = {
   text: string;
 };
 
-/** Verbatim Google reviews of Streitz Dental Arts. Typos are intentional. */
+/** Google reviews from Dr. Streitz's clinical practice. Typos are intentional. Practice names are replaced with [the practice]. */
 export const googleReviews = [
   {
     id: "donna-h",
@@ -17,7 +17,7 @@ export const googleReviews = [
     id: "maria-q",
     name: "Maria Q",
     year: 2021,
-    text: "At Streitz Dental Arts I had a very pleasant experience. The staff were very capable in their duties and very friendly. When I first got there I could not smile. Dr. Dan Jr. was very knowledgeble and kind, he took time explaining each treatment options in detail, so I could choose the one I would be more pleased with. He was so concerned about my oral health, that he came back from a vacation earlier just to get the job done. I am very happy with the end result, and being able to smile freely again, is priceless.",
+    text: "At [the practice] I had a very pleasant experience. The staff were very capable in their duties and very friendly. When I first got there I could not smile. Dr. Dan Jr. was very knowledgeble and kind, he took time explaining each treatment options in detail, so I could choose the one I would be more pleased with. He was so concerned about my oral health, that he came back from a vacation earlier just to get the job done. I am very happy with the end result, and being able to smile freely again, is priceless.",
   },
   {
     id: "danielle-b",
@@ -35,25 +35,25 @@ export const googleReviews = [
     id: "katie-s",
     name: "Katie S",
     year: 2016,
-    text: "I came to Streitz Dental after having problems at a previous dental office. Streitz Dental was able to schedule an emergency session and Dr. Dan Jr. identified and corrected the issue immediately. Since that time Dr. Dan Jr. has continued to go above and beyond. He and his staff are friendly, accommodating and most importantly, competent. 10/10",
+    text: "I came to [the practice] after having problems at a previous dental office. [the practice] was able to schedule an emergency session and Dr. Dan Jr. identified and corrected the issue immediately. Since that time Dr. Dan Jr. has continued to go above and beyond. He and his staff are friendly, accommodating and most importantly, competent. 10/10",
   },
   {
     id: "jason-v",
     name: "Jason V",
     year: 2016,
-    text: "Streitz Dental Arts exemplifies the professional dental experience. Their dentists, hygienists, and receptionists are always very friendly and make you feel welcome when you visit their office. Dr. Dan Jr. once kept the office open late to perform an emergency root canal, demonstrating their dedication to their patients well-being. Streitz Dental Arts provides a personal and enjoyable dental experience. I recommend them without hesitation.",
+    text: "[the practice] exemplifies the professional dental experience. Their dentists, hygienists, and receptionists are always very friendly and make you feel welcome when you visit their office. Dr. Dan Jr. once kept the office open late to perform an emergency root canal, demonstrating their dedication to their patients well-being. [the practice] provides a personal and enjoyable dental experience. I recommend them without hesitation.",
   },
   {
     id: "ray-f",
     name: "Ray F",
     year: 2018,
-    text: "Dr. Dan Jr. was excellent! Patient, professional and thoughtful. He took time to explain what he was doing and why. It was my first time at Streitz Dental Arts and I intend staying with them. Very nice staff. I highly recommend them.",
+    text: "Dr. Dan Jr. was excellent! Patient, professional and thoughtful. He took time to explain what he was doing and why. It was my first time at [the practice] and I intend staying with them. Very nice staff. I highly recommend them.",
   },
   {
     id: "laurie-s",
     name: "Laurie S",
     year: 2017,
-    text: "I have been to numerous dentist over the last few years and everyone of them wanted to pull all my teeth n leave me with dentures at 40 years old.  I had 11 teeth pulled about 2 years ago and having a horrible experience with the bottom.  I Google Streitz dental and made an appt to see doctor Dan junior.  Together we formed a plan on how to save my remaining teeth.  I now can see a light at the end of the tunnel,  that I will be able to smile with complete confidence and soon to be able to bite into food instead of cutting it up like a child.  Its going to be a long process but I have complete faith in Streitz Dental Arts. They are the must amazing dental facility I have ever come across.  I would recommend them to anyone.",
+    text: "I have been to numerous dentist over the last few years and everyone of them wanted to pull all my teeth n leave me with dentures at 40 years old.  I had 11 teeth pulled about 2 years ago and having a horrible experience with the bottom.  I Googled [the practice] and made an appt to see doctor Dan junior.  Together we formed a plan on how to save my remaining teeth.  I now can see a light at the end of the tunnel,  that I will be able to smile with complete confidence and soon to be able to bite into food instead of cutting it up like a child.  Its going to be a long process but I have complete faith in [the practice]. They are the must amazing dental facility I have ever come across.  I would recommend them to anyone.",
   },
   {
     id: "anthony-v",
@@ -65,7 +65,7 @@ export const googleReviews = [
     id: "bill-m",
     name: "Bill M",
     year: 2017,
-    text: "Dr. Dan Jr. and Maddie have hit it out of the park again!  Three fillings, no significant discomfort.  That's saying a lot for a guy who spent over 30 years significantly uncomfortable with dentists!  Now the rest of my family is signed up to get great service and care at Streitz Dental Arts!  Yours should too!",
+    text: "Dr. Dan Jr. and Maddie have hit it out of the park again!  Three fillings, no significant discomfort.  That's saying a lot for a guy who spent over 30 years significantly uncomfortable with dentists!  Now the rest of my family is signed up to get great service and care at [the practice]!  Yours should too!",
   },
 ] as const satisfies readonly GoogleReview[];
 
@@ -110,8 +110,4 @@ export const treatmentPlanReviews = pick([
   "laurie-s",
 ]);
 
-export const googleReviewsUrl =
-  "https://www.google.com/maps/place/?q=place_id:ChIJDcO62gxhDogRMwBlJLKszro";
-
-export const reviewCaption =
-  "Google reviews of Streitz Dental Arts, Joliet, IL, from Dr. Streitz's clinical practice.";
+export const reviewCaption = "Google reviews from Dr. Streitz's clinical practice.";

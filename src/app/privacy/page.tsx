@@ -3,7 +3,7 @@ import { brand, privacySummary } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: `What ${brand.name} collects on the reservation form, and when health information would require explicit consent.`,
+  description: `What ${brand.name} collects on the order page, including files you upload after consent.`,
   alternates: { canonical: "/privacy" },
 };
 
@@ -11,29 +11,25 @@ export default function PrivacyPage() {
   return (
     <main id="content" className="mx-auto max-w-3xl px-5 py-14 md:py-20">
       <p className="text-sm font-semibold tracking-[0.16em] text-primary uppercase">Privacy note</p>
-      <h1 className="mt-4 text-4xl md:text-5xl">What this form collects</h1>
+      <h1 className="mt-4 text-4xl md:text-5xl">What the order page collects</h1>
       <div className="mt-8 space-y-4 leading-relaxed">
         <p>{privacySummary}</p>
         <p>
-          The reservation form asks for your name, email, country, an optional state or region, which review you want,
-          an approximate quote amount, and an optional short note. That is so we can email you when a review spot
-          opens, and so we can see which offer people want.
+          The order page asks for your name, email, country, which review you want, an optional quote total, notes, and
+          the files you choose to upload. Payment is handled by Stripe. We email the written review to the address you
+          give.
         </p>
         <p>
-          We will ask for your explicit consent before collecting any health information. Photos, X-rays, and clinical
-          records are not part of this form. Please don’t put symptoms or treatment details in the note.
+          Health information is collected only after you check the consent box. That can include a treatment plan,
+          quote, X-rays, scans, or photos. You can reply to the review email and ask us to delete the order and files.
         </p>
         <p>
           We count page views and clicks on “Get my review” for the home page and the two offers. We use those counts
           to compare the offers. We do not sell your information.
         </p>
         <p>
-          Reservations are stored in the database connected to this site. The founder can view them and export a
-          spreadsheet. This note describes the demand test. It is not a complete privacy policy for every country.
-        </p>
-        <p>
-          If we email you, you can reply and ask us to delete your reservation. We will also ask before any later step
-          that involves health information.
+          Orders are stored in the database connected to this site. Uploaded files are stored separately. The founder
+          can view orders and download the files. This note is not a complete privacy policy for every country.
         </p>
       </div>
     </main>

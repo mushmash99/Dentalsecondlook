@@ -3,8 +3,10 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { LogoutButton } from "@/app/admin/logout-button";
 import { LoginForm } from "@/app/admin/login-form";
+import { OrdersPanel } from "@/app/admin/orders-panel";
 import { hasAdminSession } from "@/lib/auth";
 import { getPageStats, listLeads, storeConfigured, type Lead, type PageStat } from "@/lib/db";
+import { listOrders, type Order } from "@/lib/orders";
 import { offers, trackedPages, type OfferId } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -30,9 +32,17 @@ async function AdminBody() {
 
   let stats: PageStat[];
   let leads: Lead[];
+  let orders: Order[] = [];
+  let ordersFailed = false;
   try {
     stats = await getPageStats(trackedPages);
     leads = await listLeads();
+    try {
+      orders = await listOrders();
+    } catch (error) {
+      console.error(error);
+      ordersFailed = true;
+    }
   } catch (error) {
     console.error(error);
     return <StoreError />;
@@ -59,6 +69,8 @@ async function AdminBody() {
           <LogoutButton />
         </div>
       </div>
+
+      <OrdersPanel orders={orders} failed={ordersFailed} />
 
       <div className="mt-8 overflow-x-auto border border-border">
         <table className="w-full min-w-[640px] text-left text-sm">

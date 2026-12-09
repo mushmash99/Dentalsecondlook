@@ -1,25 +1,27 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { cn } from "cn";
+import { buttonVariants } from "@/components/ui/button";
 import type { TrackedPage } from "@/config/site";
 
 export function ReviewCta({
   page,
+  href,
   children,
   className,
   variant = "default",
 }: {
   page: TrackedPage;
+  href: string;
   children: React.ReactNode;
   className?: string;
   variant?: "default" | "outline";
 }) {
   return (
-    <Button
-      type="button"
-      variant={variant}
-      className={className ?? "h-12 px-6 text-base"}
+    <a
+      href={href}
+      className={cn(buttonVariants({ variant, className: className ?? "h-12 px-6 text-base" }))}
       onClick={() => {
         void fetch("/api/track", {
           method: "POST",
@@ -27,21 +29,22 @@ export function ReviewCta({
           body: JSON.stringify({ page, event: "cta_click" }),
           keepalive: true,
         });
-        document.getElementById("reserve")?.scrollIntoView({ behavior: "smooth", block: "start" });
       }}
     >
       {children}
-    </Button>
+    </a>
   );
 }
 
 export function MobileReserveBar({
   page,
+  href,
   price,
   note,
   label = "Get my review",
 }: {
   page: TrackedPage;
+  href: string;
   price: string;
   note: string;
   label?: string;
@@ -64,7 +67,7 @@ export function MobileReserveBar({
           <p className="font-heading text-2xl leading-none tabular-nums">{price}</p>
           <p className="mt-1 text-xs text-muted-foreground">{note}</p>
         </div>
-        <ReviewCta page={page} className="h-11 px-4 text-sm">
+        <ReviewCta page={page} href={href} className="h-11 px-4 text-sm">
           {label}
         </ReviewCta>
       </div>

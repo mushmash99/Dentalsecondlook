@@ -174,4 +174,4 @@ export const disclaimer = {
 } as const;
 
 export const privacySummary =
-  "We collect your name, email, country, an optional state or region, the offer you select, an approximate quote amount, and any note you choose to add so we can email you when a review spot opens. We count page views and clicks on “Get my review” so we can compare the offers. We do not sell your information. We will ask for explicit consent before collecting any health information.";
+  "On the order page we collect your name, email, country, the review you choose, an optional quote total, notes, and the files you upload after you consent. We count page views and clicks on “Get my review” so we can compare the offers. We do not sell your information.";
