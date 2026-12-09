@@ -2,7 +2,7 @@
 
 Dr. Dan Streitz’s portrait is his own photograph, supplied by the site owner. The site serves `public/photos/dan-streitz.jpg`, plus WebP and AVIF variants at 800px and 480px. It is cropped to his face and shoulders. It is not a stock image.
 
-The stock photographs below are not shown on the site. A face in them could be mistaken for Dr. Dan Streitz, and the empty clinic reads like a property listing. Heroes use the sample report, drawn by the site itself inside original device frames, next to his portrait.
+The stock photographs below are not shown on the site. A face in them could be mistaken for Dr. Dan Streitz, and the empty clinic reads like a property listing. Heroes show a public-domain panoramic radiograph.
 
 The files below stay in the repository with their licenses, and are not used as portraits of him.
 

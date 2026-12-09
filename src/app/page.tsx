@@ -4,8 +4,7 @@ import { EmphasizedPrice } from "@/components/emphasized-price";
 import { IntroVideo } from "@/components/intro-video";
 import { PracticeReviews } from "@/components/practice-reviews";
 import { homeReviews } from "@/data/reviews";
-import { ProductShot } from "@/components/product-shot";
-import { SampleCase } from "@/components/sample-case";
+import { PanoramicExample } from "@/components/panoramic-example";
 import { ReviewProof } from "@/components/review-proof";
 import { TrackView } from "@/components/track-view";
 import { TrackedLink } from "@/components/tracked-link";
@@ -24,7 +23,7 @@ export default function HomePage() {
     <main id="content">
       <TrackView page="/" />
 
-      <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 pt-8 pb-12 md:grid-cols-12 md:gap-10 md:pt-14 md:pb-16">
+      <section className="mx-auto grid max-w-6xl items-start gap-8 px-5 pt-8 pb-12 md:grid-cols-12 md:gap-10 md:pt-14 md:pb-16">
         <div className="md:col-span-6">
           <div>
             <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-gold uppercase">Independent dental review</p>
@@ -56,7 +55,7 @@ export default function HomePage() {
           </figure>
           <ReviewProof />
           <div className="mt-6 md:hidden">
-            <ProductShot />
+            <PanoramicExample />
           </div>
           <div className="mt-6 flex max-w-md flex-col gap-3">
             <TrackedLink
@@ -83,17 +82,11 @@ export default function HomePage() {
           <p className="mt-3 text-sm text-muted-foreground">{turnaroundLine}</p>
         </div>
         <div className="hidden md:col-span-6 md:block">
-          <ProductShot />
+          <PanoramicExample />
         </div>
       </section>
 
       <TrustBar />
-
-      <section className="border-t border-border">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <SampleCase preview />
-        </div>
-      </section>
 
       <section className="mx-auto max-w-6xl px-5">
         <div className="grid md:grid-cols-2">
