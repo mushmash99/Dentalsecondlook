@@ -6,6 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { EmphasizedPrice } from "@/components/emphasized-price";
 import { formatPrice, offers } from "@/config/site";
 import {
   fairHealthUrl,
@@ -182,7 +183,7 @@ function ReviewLink({
   return (
     <p className="mt-6">
       <Link href={href} className="text-sm font-semibold text-primary underline-offset-4 hover:underline">
-        {label}, {formatPrice(price)}
+        {label}, <EmphasizedPrice amount={formatPrice(price)} className="text-base" />
       </Link>
       <span className="mt-1 block text-xs text-muted-foreground">{name}</span>
     </p>
