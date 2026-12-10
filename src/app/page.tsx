@@ -31,7 +31,7 @@ export default function HomePage() {
           </div>
           <IntroVideo />
           <p className="mt-8 max-w-xl font-heading text-[clamp(2rem,8vw,3.25rem)] leading-[1.02] font-normal tracking-[-0.03em] text-balance">
-            Over 10,000 treatment plans reviewed to date
+            Over 20,000 treatment plans reviewed to date.
           </p>
           <h1 className="mt-8 max-w-xl text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.02] font-normal tracking-[-0.03em] text-balance">
             Is your dental treatment plan fair?
